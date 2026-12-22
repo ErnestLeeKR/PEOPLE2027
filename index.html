@@ -254,7 +254,7 @@
         </button>
         <button type="button" data-tab="poll" onclick="switchTab('poll')"
           class="tab-btn whitespace-nowrap rounded-xl px-1.5 py-2.5 text-xs sm:text-[13px] font-semibold text-slate-600 hover:bg-slate-100 transition-all">
-          취향 투표
+          투표
         </button>
         <button type="button" data-tab="suggest" onclick="switchTab('suggest')"
           class="tab-btn whitespace-nowrap rounded-xl px-1.5 py-2.5 text-xs sm:text-[13px] font-semibold text-slate-600 hover:bg-slate-100 transition-all">
@@ -475,13 +475,13 @@
             <!-- JS로 렌더링됩니다 -->
           </div>
 
-          <!-- 하단 구글 뉴스 바로가기 -->
+          <!-- 하단 네이버 뉴스 바로가기 -->
           <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-            <span id="hrnews-updated-at">업데이트 대기 중</span>
-            <a id="hrnews-more-link" href="https://news.google.com/search?q=%EC%82%BC%EC%84%B1+HR+OR+%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90+%EC%9D%B8%EC%82%AC&hl=ko&gl=KR&ceid=KR:ko"
+            <span id="hrnews-updated-at">네이버 뉴스 관련도순 검색 연결</span>
+            <a id="hrnews-more-link" href="https://search.naver.com/search.naver?where=news&query=%EC%82%BC%EC%84%B1&sort=0&pd=4"
               target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 font-bold text-indigo-600 hover:text-indigo-700">
-              구글 뉴스에서 더 보기
+              class="inline-flex items-center gap-1 font-bold text-emerald-600 hover:text-emerald-700">
+              네이버 뉴스에서 더 보기
               <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
               </svg>
@@ -598,7 +598,7 @@
       </section>
 
       <!-- =========================================================
-           6. 실시간 취향 투표 섹션 (REALTIME POLLS)
+           6. 실시간 투표 섹션 (REALTIME POLLS)
            ========================================================= -->
       <section id="section-poll" class="content-section hidden animate-fade-in">
         <div class="rounded-3xl bg-white p-5 sm:p-6 shadow-sm border border-slate-200/80">
@@ -610,7 +610,7 @@
                 </svg>
               </div>
               <div>
-                <h2 class="text-lg font-bold text-navy-900 leading-tight">실시간 취향 투표</h2>
+                <h2 class="text-lg font-bold text-navy-900 leading-tight">실시간 투표</h2>
                 <p class="text-[11px] font-medium text-slate-400">팀원들과 가볍게 의견을 모아보세요</p>
               </div>
             </div>
@@ -665,51 +665,19 @@
               익명으로 전달하기
             </button>
           </form>
-        </div>
-      </section>
 
-      <!-- =========================================================
-           8. 동탄역 SRT / GTX-A 시간표 섹션
-           ========================================================= -->
-      <section id="section-srt" class="content-section hidden animate-fade-in">
-        <div class="rounded-3xl bg-white p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 text-rose-600 text-base">
-                🚄
+          <!-- 관리자 전용 익명 건의함 확인 영역 -->
+          <div id="admin-suggestions-section" class="hidden mt-6 pt-5 border-t border-slate-200/80 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="rounded-full bg-indigo-100 text-indigo-700 px-2.5 py-0.5 text-[10px] font-extrabold">관리자 전용</span>
+                <h3 class="text-sm font-extrabold text-navy-900">접수된 익명 건의</h3>
               </div>
-              <div>
-                <h2 class="text-lg font-bold text-navy-900 leading-tight">동탄역 SRT · GTX-A</h2>
-                <p class="text-[11px] font-medium text-slate-400">주요 방면 소요시간·요금 및 실시간 시간표 바로가기</p>
-              </div>
+              <span id="admin-suggestions-count" class="text-xs font-bold text-slate-500">0건</span>
             </div>
-            <button type="button" onclick="switchTab('calendar')"
-              class="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors">
-              돌아가기
-            </button>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 rounded-2xl bg-slate-100/90 p-1.5">
-            <button type="button" data-srt-route="suseo" onclick="switchSrtRoute('suseo')"
-              class="srt-route-btn rounded-xl py-2.5 text-xs font-bold bg-white text-rose-700 shadow-sm transition-all">
-              SRT 수서
-            </button>
-            <button type="button" data-srt-route="pyeongtaek" onclick="switchSrtRoute('pyeongtaek')"
-              class="srt-route-btn rounded-xl py-2.5 text-xs font-semibold text-slate-600 hover:text-navy-900 transition-all">
-              SRT 평택지제
-            </button>
-            <button type="button" data-srt-route="cheonan" onclick="switchSrtRoute('cheonan')"
-              class="srt-route-btn rounded-xl py-2.5 text-xs font-semibold text-slate-600 hover:text-navy-900 transition-all">
-              SRT 천안아산
-            </button>
-            <button type="button" data-srt-route="gtx" onclick="switchSrtRoute('gtx')"
-              class="srt-route-btn rounded-xl py-2.5 text-xs font-semibold text-slate-600 hover:text-navy-900 transition-all">
-              🚇 GTX-A 수서
-            </button>
-          </div>
-
-          <div id="srt-route-detail" class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-3">
-            <!-- JS로 렌더링됩니다 -->
+            <div id="admin-suggestions-list" class="space-y-2">
+              <!-- JS로 렌더링됩니다 -->
+            </div>
           </div>
         </div>
       </section>
@@ -871,7 +839,7 @@
   <div id="poll-create-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" onclick="closePollCreateModalOnBackdrop(event)">
     <div class="w-full max-w-md max-h-[85vh] flex flex-col rounded-3xl bg-white p-6 shadow-2xl animate-fade-in" role="dialog" aria-modal="true">
       <div class="flex items-center justify-between mb-4 shrink-0">
-        <h3 class="text-lg font-extrabold text-navy-900">새 취향 투표 만들기</h3>
+        <h3 class="text-lg font-extrabold text-navy-900">새 투표 만들기</h3>
         <button type="button" onclick="closePollCreateModal()" class="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors">✕</button>
       </div>
       <form id="poll-create-form" onsubmit="handlePollCreateSubmit(event)" class="flex-1 overflow-y-auto space-y-3 pr-1">
@@ -995,7 +963,7 @@
             <input id="cust-tab-calendar" type="text" placeholder="휴가 캘린더" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium">
             <input id="cust-tab-coffee" type="text" placeholder="☕ 커피" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium">
             <input id="cust-tab-hrnews" type="text" placeholder="HR 뉴스" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium">
-            <input id="cust-tab-poll" type="text" placeholder="취향 투표" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium">
+            <input id="cust-tab-poll" type="text" placeholder="투표" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium">
             <input id="cust-tab-suggest" type="text" placeholder="건의함" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium">
           </div>
         </div>
@@ -1069,9 +1037,11 @@
     };
 
     // ---------------------------------------------------------
-    // 0. 전역 상태 변수 및 유틸리티
+    // 0. 전역 상수 및 상태 변수
     // ---------------------------------------------------------
     const ADMIN_PIN = '9899';
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'people-team-2027';
+
     const DEFAULT_SITE_CONFIG = {
       badge: '2027 DISPLAY R&D PEOPLE TEAM',
       title1: '하나로 뭉치는 우리,',
@@ -1083,79 +1053,45 @@
         calendar: '휴가 캘린더',
         coffee: '☕ 커피',
         hrnews: 'HR 뉴스',
-        poll: '취향 투표',
+        poll: '투표',
         suggest: '건의함'
       }
     };
 
-    let siteConfig = JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG));
-    let isAdmin = sessionStorage.getItem('people_is_admin') === '1';
-    let accessRequests = [];
-    let notices = [];
-    let polls = [];
-    let vacations = [];
-    let leaderPosts = [];
-    let coffeeMenus = [
-      { id: 'cm-1', name: '아이스 아메리카노' },
-      { id: 'cm-2', name: '따뜻한 아메리카노' },
-      { id: 'cm-3', name: '아이스 카페라떼' },
-      { id: 'cm-4', name: '바닐라라떼' },
-      { id: 'cm-5', name: '디카페인 아아' },
-      { id: 'cm-6', name: '아이스티' }
-    ];
-    let coffeeOrders = [];
-    let coffeeHistory = [];
-    let coffeeResetConfirmArmed = false;
-    let coffeeResetTimer = null;
-
-    let appId = typeof __app_id !== 'undefined' ? __app_id : 'people-team-2027';
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let useFirebase = false;
-    let toastTimer = null;
-
-    let activeLeaderTab = '팀장님';
-    let activeHrFilter = 'group';
-    let activeHrPeriod = '1d';
-    let activeSrtRoute = 'suseo';
-    let hrNewsItems = [];
-    let hrNewsLoaded = false;
-    let isHrNewsLoading = false;
-
-    function formatDateYMD(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    const _todayInit = new Date();
-    let currentYear = _todayInit.getFullYear();
-    let currentMonth = _todayInit.getMonth();
-    let selectedDateStr = formatDateYMD(_todayInit);
-
     const VAC_TYPE_STYLES = {
-      '연차': { dot: 'bg-blue-500', badge: 'bg-blue-50 text-blue-700' },
-      '오전반차': { dot: 'bg-amber-500', badge: 'bg-amber-50 text-amber-700' },
-      '오후반차': { dot: 'bg-indigo-500', badge: 'bg-indigo-50 text-indigo-700' },
-      '건강검진': { dot: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-700' },
-      '교육': { dot: 'bg-purple-500', badge: 'bg-purple-50 text-purple-700' },
-      '장기근속휴가': { dot: 'bg-rose-500', badge: 'bg-rose-50 text-rose-700' }
+      '연차': { dot: 'bg-blue-500', badge: 'bg-blue-100 text-blue-700' },
+      '오전반차': { dot: 'bg-amber-500', badge: 'bg-amber-100 text-amber-700' },
+      '오후반차': { dot: 'bg-indigo-500', badge: 'bg-indigo-100 text-indigo-700' },
+      '건강검진': { dot: 'bg-emerald-500', badge: 'bg-emerald-100 text-emerald-700' },
+      '교육': { dot: 'bg-purple-500', badge: 'bg-purple-100 text-purple-700' },
+      '장기근속휴가': { dot: 'bg-rose-500', badge: 'bg-rose-100 text-rose-700' }
     };
 
     const LEADER_CHANNEL_STYLES = {
       '팀장님': 'bg-indigo-50 text-indigo-700 border-indigo-200',
-      'TM그룹': 'bg-blue-50 text-blue-700 border-blue-200',
-      'TE그룹': 'bg-emerald-50 text-emerald-700 border-emerald-200'
+      'TM그룹': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      'TE그룹': 'bg-amber-50 text-amber-700 border-amber-200'
     };
 
     const NOTICE_BADGE_STYLES = {
-      '핵심 공지': 'bg-rose-50 text-rose-700',
-      '이벤트': 'bg-amber-50 text-amber-700',
-      '이달의 일정': 'bg-blue-50 text-blue-700',
-      'AI 챌린지': 'bg-purple-50 text-purple-700',
-      '일반 공지': 'bg-slate-100 text-slate-700'
+      '공지': 'bg-indigo-50 text-indigo-700',
+      '중요': 'bg-rose-50 text-rose-700',
+      '이벤트': 'bg-amber-50 text-amber-700'
+    };
+
+    const KR_HOLIDAYS = {
+      '2026-01-01': '신정', '2026-02-16': '설날연휴', '2026-02-17': '설날', '2026-02-18': '설날연휴',
+      '2026-03-01': '삼일절', '2026-03-02': '대체공휴일', '2026-05-05': '어린이날',
+      '2026-05-24': '부처님오신날', '2026-05-25': '대체공휴일', '2026-06-06': '현충일',
+      '2026-08-15': '광복절', '2026-08-17': '대체공휴일', '2026-09-24': '추석연휴',
+      '2026-09-25': '추석', '2026-09-26': '추석연휴', '2026-10-03': '개천절',
+      '2026-10-05': '대체공휴일', '2026-10-09': '한글날', '2026-12-25': '성탄절',
+      '2027-01-01': '신정', '2027-02-06': '설날연휴', '2027-02-07': '설날', '2027-02-08': '설날연휴',
+      '2027-02-09': '대체공휴일', '2027-03-01': '삼일절', '2027-05-05': '어린이날',
+      '2027-05-13': '부처님오신날', '2027-06-06': '현충일', '2027-08-15': '광복절',
+      '2027-08-16': '대체공휴일', '2027-09-14': '추석연휴', '2027-09-15': '추석',
+      '2027-09-16': '추석연휴', '2027-10-03': '개천절', '2027-10-04': '대체공휴일',
+      '2027-10-09': '한글날', '2027-10-11': '대체공휴일', '2027-12-25': '성탄절'
     };
 
     const HR_NEWS_QUERIES = {
@@ -1172,171 +1108,51 @@
       '3d': { label: '최근 3일', days: 3 }
     };
 
-    const SRT_ROUTES = {
-      suseo: {
-        badge: 'SRT 고속열차',
-        badgeCls: 'bg-rose-100 text-rose-700',
-        title: '동탄역 → 수서역',
-        duration: '약 17분',
-        fare: '7,400원 (일반실)',
-        firstTrain: '05:30 경',
-        lastTrain: '23:30 경',
-        interval: '약 15~30분 간격',
-        note: '출퇴근·강남 이동 시 가장 빠른 SRT 노선입니다. 매진 시 아래 GTX-A 탭을 함께 확인해 보세요!',
-        liveUrl: 'https://m.search.naver.com/search.naver?query=SRT+%EB%8F%99%ED%83%84+%EC%88%98%EC%84%9C+%EC%8B%9C%EA%B0%84%ED%91%9C',
-        bookUrl: 'https://etk.srail.kr/',
-        bookLabel: 'SRT 예매 바로가기 ↗'
-      },
-      pyeongtaek: {
-        badge: 'SRT 고속열차',
-        badgeCls: 'bg-rose-100 text-rose-700',
-        title: '동탄역 → 평택지제역',
-        duration: '약 10분',
-        fare: '7,500원 (일반실)',
-        firstTrain: '05:45 경',
-        lastTrain: '23:25 경',
-        interval: '약 20~40분 간격',
-        note: '동탄역 하행 방면 첫 정차역으로, 빠르게 평택·지제 방면으로 이동할 수 있습니다.',
-        liveUrl: 'https://m.search.naver.com/search.naver?query=SRT+%EB%8F%99%ED%83%84+%ED%8F%89%ED%83%9D%EC%A7%80%EC%A0%9C+%EC%8B%9C%EA%B0%84%ED%91%9C',
-        bookUrl: 'https://etk.srail.kr/',
-        bookLabel: 'SRT 예매 바로가기 ↗'
-      },
-      cheonan: {
-        badge: 'SRT 고속열차',
-        badgeCls: 'bg-rose-100 text-rose-700',
-        title: '동탄역 → 천안아산역',
-        duration: '약 21분',
-        fare: '9,900원 (일반실)',
-        firstTrain: '05:45 경',
-        lastTrain: '23:25 경',
-        interval: '약 20~40분 간격',
-        note: '아산·탕정·천안 사업장 이동 시 가장 편리한 고속열차 노선입니다.',
-        liveUrl: 'https://m.search.naver.com/search.naver?query=SRT+%EB%8F%99%ED%83%84+%EC%B2%9C%EC%95%88%EC%95%84%EC%82%B0+%EC%8B%9C%EA%B0%84%ED%91%9C',
-        bookUrl: 'https://etk.srail.kr/',
-        bookLabel: 'SRT 예매 바로가기 ↗'
-      },
-      gtx: {
-        badge: 'GTX-A 광역급행',
-        badgeCls: 'bg-violet-100 text-violet-700',
-        title: '동탄역 ↔ 수서역 (성남·구성 경유)',
-        duration: '약 20분',
-        fare: '4,450원 (교통카드 기준)',
-        firstTrain: '05:30 경',
-        lastTrain: '00:50 경',
-        interval: '출퇴근 10~15분 / 평시 15~20분',
-        note: '별도 예매 없이 일반 교통카드로 바로 탑승할 수 있으며, 막차 시간이 SRT보다 훨씬 여유롭습니다.',
-        liveUrl: 'https://m.search.naver.com/search.naver?query=GTX-A+%EB%8F%99%ED%83%84%EC%97%AD+%EC%8B%9C%EA%B0%84%ED%91%9C',
-        bookUrl: 'https://www.gtx-a.com/',
-        bookLabel: 'GTX-A 공식 시간표 ↗'
-      }
-    };
+    const nowInit = new Date();
+    let currentYear = nowInit.getFullYear();
+    let currentMonth = nowInit.getMonth();
+    let selectedDateStr = formatDateYMD(nowInit);
 
-    // 대한민국 주요 법정 공휴일 (2026~2027)
-    const KR_HOLIDAYS = {
-      '2026-01-01': '신정',
-      '2026-02-16': '설날 연휴',
-      '2026-02-17': '설날',
-      '2026-02-18': '설날 연휴',
-      '2026-03-01': '삼일절',
-      '2026-03-02': '대체공휴일',
-      '2026-05-05': '어린이날',
-      '2026-05-24': '부처님오신날',
-      '2026-05-25': '대체공휴일',
-      '2026-06-03': '지방선거',
-      '2026-06-06': '현충일',
-      '2026-08-15': '광복절',
-      '2026-08-17': '대체공휴일',
-      '2026-09-24': '추석 연휴',
-      '2026-09-25': '추석',
-      '2026-09-26': '추석 연휴',
-      '2026-10-03': '개천절',
-      '2026-10-05': '대체공휴일',
-      '2026-10-09': '한글날',
-      '2026-12-25': '성탄절',
-      '2027-01-01': '신정',
-      '2027-02-06': '설날 연휴',
-      '2027-02-07': '설날',
-      '2027-02-08': '설날 연휴',
-      '2027-02-09': '대체공휴일',
-      '2027-03-01': '삼일절',
-      '2027-05-05': '어린이날',
-      '2027-05-13': '부처님오신날',
-      '2027-06-06': '현충일',
-      '2027-08-15': '광복절',
-      '2027-08-16': '대체공휴일',
-      '2027-09-14': '추석 연휴',
-      '2027-09-15': '추석',
-      '2027-09-16': '추석 연휴',
-      '2027-10-03': '개천절',
-      '2027-10-04': '대체공휴일',
-      '2027-10-09': '한글날',
-      '2027-10-11': '대체공휴일',
-      '2027-12-25': '성탄절'
-    };
-    function renderSrtRoute() {
-      const detailEl = document.getElementById('srt-route-detail');
-      if (!detailEl) return;
-      const r = SRT_ROUTES[activeSrtRoute] || SRT_ROUTES.suseo;
+    let useFirebase = false;
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isAdmin = localStorage.getItem('people_hub_admin') === '1';
 
-      document.querySelectorAll('.srt-route-btn').forEach(btn => {
-        const isTarget = btn.getAttribute('data-srt-route') === activeSrtRoute;
-        if (isTarget) {
-          btn.className = 'srt-route-btn rounded-xl py-2.5 text-xs font-bold bg-white shadow-sm transition-all ' + (activeSrtRoute === 'gtx' ? 'text-violet-700' : 'text-rose-700');
-        } else {
-          btn.className = 'srt-route-btn rounded-xl py-2.5 text-xs font-semibold text-slate-600 hover:text-navy-900 transition-all';
-        }
-      });
+    let siteConfig = JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG));
+    let accessRequests = [];
+    let notices = [];
+    let vacations = [];
+    let leaderPosts = [];
+    let coffeeMenus = [
+      { id: 'cm-1', name: '아이스 아메리카노' },
+      { id: 'cm-2', name: '핫 아메리카노' },
+      { id: 'cm-3', name: '아이스 바닐라라떼' },
+      { id: 'cm-4', name: '아이스 카페라떼' }
+    ];
+    let coffeeOrders = [];
+    let coffeeHistory = [];
+    let polls = [];
+    let suggestions = [];
 
-      detailEl.innerHTML = `
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <span class="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${r.badgeCls} mb-1.5">${escapeHtml(r.badge)}</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-navy-900">${escapeHtml(r.title)}</h3>
-          </div>
-          <span class="rounded-xl bg-white border border-slate-200 px-3 py-1.5 text-xs font-extrabold text-navy-900 shrink-0">${escapeHtml(r.duration)}</span>
-        </div>
+    let activeLeaderTab = '팀장님';
+    let activeHrFilter = 'group';
+    let activeHrPeriod = '1d';
+    let hrNewsItems = [];
+    let hrNewsLoaded = false;
+    let isHrNewsLoading = false;
+    const hrNewsCache = {};
+    let toastTimer = null;
 
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <div class="rounded-xl bg-white border border-slate-200/70 p-2.5">
-            <p class="text-[10px] font-bold text-slate-400">운임 요금</p>
-            <p class="font-extrabold text-navy-900 mt-0.5">${escapeHtml(r.fare)}</p>
-          </div>
-          <div class="rounded-xl bg-white border border-slate-200/70 p-2.5">
-            <p class="text-[10px] font-bold text-slate-400">배차 간격</p>
-            <p class="font-extrabold text-navy-900 mt-0.5">${escapeHtml(r.interval)}</p>
-          </div>
-          <div class="rounded-xl bg-white border border-slate-200/70 p-2.5">
-            <p class="text-[10px] font-bold text-slate-400">첫차</p>
-            <p class="font-extrabold text-navy-900 mt-0.5">${escapeHtml(r.firstTrain)}</p>
-          </div>
-          <div class="rounded-xl bg-white border border-slate-200/70 p-2.5">
-            <p class="text-[10px] font-bold text-slate-400">막차</p>
-            <p class="font-extrabold text-navy-900 mt-0.5">${escapeHtml(r.lastTrain)}</p>
-          </div>
-        </div>
-
-        <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed">${escapeHtml(r.note)}</p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-          <a href="${r.liveUrl}" target="_blank" rel="noopener noreferrer"
-            class="flex items-center justify-center rounded-2xl bg-navy-900 hover:bg-slate-800 py-3 px-4 text-xs font-bold text-white shadow-sm transition-colors">
-            실시간 출발 시간표 보기 ↗
-          </a>
-          <a href="${r.bookUrl}" target="_blank" rel="noopener noreferrer"
-            class="flex items-center justify-center rounded-2xl border border-slate-200 bg-white hover:bg-slate-100 py-3 px-4 text-xs font-bold text-slate-700 transition-colors">
-            ${escapeHtml(r.bookLabel)}
-          </a>
-        </div>
-      `;
-    }
-
-    function switchSrtRoute(routeKey) {
-      activeSrtRoute = SRT_ROUTES[routeKey] ? routeKey : 'suseo';
-      renderSrtRoute();
+    // ---------------------------------------------------------
+    // 1. 유틸리티 함수
+    // ---------------------------------------------------------
+    function formatDateYMD(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function escapeHtml(str) {
-      return String(str ?? '')
+      return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1344,16 +1160,26 @@
         .replace(/'/g, '&#39;');
     }
 
-    function parseRssDateToMs(pubDateStr) {
-      const ms = Date.parse(pubDateStr);
+    function getCurrentClientId() {
+      if (currentUser && currentUser.uid) return currentUser.uid;
+      let localId = localStorage.getItem('people_hub_client_id');
+      if (!localId) {
+        localId = 'local-' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('people_hub_client_id', localId);
+      }
+      return localId;
+    }
+
+    function parseRssDateToMs(dateStr) {
+      if (!dateStr) return 0;
+      const ms = Date.parse(dateStr);
       return Number.isNaN(ms) ? 0 : ms;
     }
 
     function formatRelativeKst(timestampMs) {
       if (!timestampMs) return '';
-      const diffSec = Math.floor((Date.now() - timestampMs) / 1000);
-      if (diffSec < 60) return '방금 전';
-      const diffMin = Math.floor(diffSec / 60);
+      const diffMin = Math.floor((Date.now() - timestampMs) / 60000);
+      if (diffMin < 1) return '방금 전';
       if (diffMin < 60) return `${diffMin}분 전`;
       const diffHour = Math.floor(diffMin / 60);
       if (diffHour < 24) return `${diffHour}시간 전`;
@@ -1361,40 +1187,30 @@
       return `${diffDay}일 전`;
     }
 
-    function getCurrentClientId() {
-      if (currentUser && currentUser.uid) return currentUser.uid;
-      let localId = localStorage.getItem('people_client_id');
-      if (!localId) {
-        localId = 'local-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now();
-        localStorage.setItem('people_client_id', localId);
-      }
-      return localId;
-    }
-
     // ---------------------------------------------------------
-    // 1. 입장 승인 게이트 & 관리자 패널 로직
+    // 1-2. 입장 승인 게이트 & 관리자 로그인/승인 패널
     // ---------------------------------------------------------
     function renderAccessGate() {
       const gateEl = document.getElementById('access-gate');
-      const appShell = document.getElementById('app-shell');
+      const shellEl = document.getElementById('app-shell');
       const formCard = document.getElementById('gate-form-card');
       const pendingCard = document.getElementById('gate-pending-card');
       const rejectedCard = document.getElementById('gate-rejected-card');
-      const pendingUserName = document.getElementById('pending-user-name');
-      const gatePendingBadge = document.getElementById('gate-pending-badge');
-      const headerPendingBadge = document.getElementById('header-pending-badge');
+      const pendingUserNameEl = document.getElementById('pending-user-name');
       const headerAdminBtn = document.getElementById('header-admin-btn');
       const headerCustomizeBtn = document.getElementById('header-customize-btn');
       const headerAdminLoginBtn = document.getElementById('header-admin-login-btn');
       const headerLogoutBtn = document.getElementById('header-logout-btn');
+      const gatePendingBadge = document.getElementById('gate-pending-badge');
+      const headerPendingBadge = document.getElementById('header-pending-badge');
 
       const pendingCount = accessRequests.filter(r => r.status === 'pending').length;
       if (gatePendingBadge) {
-        gatePendingBadge.textContent = pendingCount;
+        gatePendingBadge.textContent = String(pendingCount);
         gatePendingBadge.classList.toggle('hidden', pendingCount === 0);
       }
       if (headerPendingBadge) {
-        headerPendingBadge.textContent = pendingCount;
+        headerPendingBadge.textContent = String(pendingCount);
       }
 
       if (headerAdminBtn) headerAdminBtn.classList.toggle('hidden', !isAdmin);
@@ -1402,23 +1218,35 @@
       if (headerAdminLoginBtn) headerAdminLoginBtn.classList.toggle('hidden', isAdmin);
       if (headerLogoutBtn) headerLogoutBtn.classList.toggle('hidden', !isAdmin);
 
+      renderAdminSuggestions();
+
       const clientId = getCurrentClientId();
       const myReq = accessRequests.find(r => r.uid === clientId || r.id === clientId);
-      const isApproved = isAdmin || (myReq && myReq.status === 'approved');
+      const isApproved = myReq && myReq.status === 'approved';
 
-      if (isApproved) {
-        if (gateEl) gateEl.classList.add('hidden');
-        if (appShell) appShell.classList.remove('hidden');
-      } else {
-        if (gateEl) gateEl.classList.remove('hidden');
-        if (appShell) appShell.classList.add('hidden');
-        if (formCard) formCard.classList.toggle('hidden', !!myReq);
-        if (pendingCard) pendingCard.classList.toggle('hidden', !(myReq && myReq.status === 'pending'));
-        if (rejectedCard) rejectedCard.classList.toggle('hidden', !(myReq && myReq.status === 'rejected'));
-        if (pendingUserName && myReq) pendingUserName.textContent = myReq.name || '-';
+      if (isAdmin || isApproved) {
+        gateEl?.classList.add('hidden');
+        shellEl?.classList.remove('hidden');
+        return;
       }
 
-      if (isAdmin) renderAdminPanel();
+      gateEl?.classList.remove('hidden');
+      shellEl?.classList.add('hidden');
+
+      if (!myReq) {
+        formCard?.classList.remove('hidden');
+        pendingCard?.classList.add('hidden');
+        rejectedCard?.classList.add('hidden');
+      } else if (myReq.status === 'rejected') {
+        formCard?.classList.add('hidden');
+        pendingCard?.classList.add('hidden');
+        rejectedCard?.classList.remove('hidden');
+      } else {
+        formCard?.classList.add('hidden');
+        pendingCard?.classList.remove('hidden');
+        rejectedCard?.classList.add('hidden');
+        if (pendingUserNameEl) pendingUserNameEl.textContent = myReq.name || '-';
+      }
     }
 
     async function handleAccessRequestSubmit(event) {
@@ -1428,46 +1256,36 @@
       if (!name) return;
 
       const clientId = getCurrentClientId();
-      const now = new Date();
-      const reqTime = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      const payload = {
-        uid: clientId,
-        name,
-        status: 'pending',
-        reqTime,
-        createdAtMs: Date.now()
-      };
+      const payload = { uid: clientId, name, status: 'pending', createdAtMs: Date.now() };
 
       if (useFirebase && db && currentUser) {
         try {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', clientId);
-          await setDoc(docRef, payload);
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', clientId), payload);
         } catch (err) {
           console.error('Access request error:', err);
-          showToast('입장 요청 중 오류가 발생했습니다.');
+          showToast('요청 중 오류가 발생했습니다.');
           return;
         }
       } else {
-        accessRequests = accessRequests.filter(r => r.id !== clientId && r.uid !== clientId);
-        accessRequests.unshift({ id: clientId, ...payload });
+        const idx = accessRequests.findIndex(r => r.uid === clientId || r.id === clientId);
+        if (idx >= 0) accessRequests[idx] = { id: clientId, ...payload };
+        else accessRequests.push({ id: clientId, ...payload });
         renderAccessGate();
       }
-
       if (nameInput) nameInput.value = '';
-      showToast('입장 승인 요청이 접수되었습니다.');
+      showToast('관리자에게 입장 승인 요청을 보냈습니다!');
     }
 
     async function resetMyRequest() {
       const clientId = getCurrentClientId();
       if (useFirebase && db && currentUser) {
         try {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', clientId);
-          await deleteDoc(docRef);
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', clientId));
         } catch (err) {
           console.error('Reset request error:', err);
         }
       } else {
-        accessRequests = accessRequests.filter(r => r.id !== clientId && r.uid !== clientId);
+        accessRequests = accessRequests.filter(r => r.uid !== clientId && r.id !== clientId);
         renderAccessGate();
       }
     }
@@ -1495,29 +1313,27 @@
 
     function handleAdminLogin(event) {
       event.preventDefault();
-      const inputEl = document.getElementById('admin-pin-input');
-      const pin = inputEl ? inputEl.value.trim() : '';
+      const pinInput = document.getElementById('admin-pin-input');
+      const pin = pinInput ? pinInput.value.trim() : '';
       if (pin !== ADMIN_PIN) {
         showToast('비밀번호가 일치하지 않습니다.');
-        if (inputEl) inputEl.select();
         return;
       }
-
       isAdmin = true;
-      sessionStorage.setItem('people_is_admin', '1');
-      if (inputEl) inputEl.value = '';
+      localStorage.setItem('people_hub_admin', '1');
+      if (pinInput) pinInput.value = '';
       closeAdminLoginModal();
       renderAccessGate();
-      showToast('관리자 모드가 활성화되었습니다!');
+      showToast('관리자 모드로 로그인되었습니다!');
     }
 
     function logoutAdmin() {
       isAdmin = false;
-      sessionStorage.removeItem('people_is_admin');
+      localStorage.removeItem('people_hub_admin');
       closeAdminPanelModal();
       closeCustomizeModal();
       renderAccessGate();
-      showToast('관리자 모드에서 로그아웃했습니다.');
+      showToast('관리자 모드에서 로그아웃되었습니다.');
     }
 
     function openAdminPanelModal() {
@@ -1547,40 +1363,44 @@
       const cApproved = document.getElementById('admin-count-approved');
       const cRejected = document.getElementById('admin-count-rejected');
 
-      const pendingCount = accessRequests.filter(r => r.status === 'pending').length;
-      const approvedCount = accessRequests.filter(r => r.status === 'approved').length;
-      const rejectedCount = accessRequests.filter(r => r.status === 'rejected').length;
+      const pending = accessRequests.filter(r => r.status === 'pending').length;
+      const approved = accessRequests.filter(r => r.status === 'approved').length;
+      const rejected = accessRequests.filter(r => r.status === 'rejected').length;
 
-      if (cPending) cPending.textContent = pendingCount;
-      if (cApproved) cApproved.textContent = approvedCount;
-      if (cRejected) cRejected.textContent = rejectedCount;
+      if (cPending) cPending.textContent = String(pending);
+      if (cApproved) cApproved.textContent = String(approved);
+      if (cRejected) cRejected.textContent = String(rejected);
       if (!listEl) return;
 
       if (accessRequests.length === 0) {
-        listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">아직 입장 신청 내역이 없습니다.</p>';
+        listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">접수된 입장 요청이 없습니다.</p>';
         return;
       }
 
-      const sorted = [...accessRequests].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-      listEl.innerHTML = sorted.map(r => {
+      listEl.innerHTML = accessRequests.map(r => {
         const badgeCls = r.status === 'approved'
-          ? 'bg-emerald-50 text-emerald-700'
+          ? 'bg-emerald-100 text-emerald-700'
           : r.status === 'rejected'
-            ? 'bg-rose-50 text-rose-700'
-            : 'bg-amber-50 text-amber-700';
-        const statusText = r.status === 'approved' ? '승인' : r.status === 'rejected' ? '보류' : '대기';
+            ? 'bg-rose-100 text-rose-700'
+            : 'bg-amber-100 text-amber-700';
+        const statusLabel = r.status === 'approved' ? '승인' : r.status === 'rejected' ? '보류' : '대기';
         return `
           <div class="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <span class="rounded-full px-2 py-0.5 text-[10px] font-extrabold ${badgeCls}">${statusText}</span>
+                <span class="rounded-full px-2 py-0.5 text-[10px] font-extrabold ${badgeCls}">${statusLabel}</span>
                 <span class="text-xs sm:text-sm font-bold text-navy-900 truncate">${escapeHtml(r.name)}</span>
               </div>
-              <p class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(r.reqTime || '')}</p>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              ${r.status !== 'approved' ? `<button type="button" onclick="updateRequestStatus('${r.id}', 'approved')" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 text-[11px] font-bold text-white">승인</button>` : ''}
-              ${r.status !== 'rejected' ? `<button type="button" onclick="updateRequestStatus('${r.id}', 'rejected')" class="rounded-xl bg-slate-200 hover:bg-rose-100 hover:text-rose-700 px-2.5 py-1.5 text-[11px] font-bold text-slate-700">보류</button>` : ''}
+              <button type="button" onclick="updateRequestStatus('${r.id}', 'approved')"
+                class="rounded-xl bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors">
+                승인
+              </button>
+              <button type="button" onclick="updateRequestStatus('${r.id}', 'rejected')"
+                class="rounded-xl bg-rose-500 hover:bg-rose-600 px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors">
+                보류
+              </button>
             </div>
           </div>
         `;
@@ -1590,52 +1410,50 @@
     async function updateRequestStatus(reqId, status) {
       if (useFirebase && db && currentUser) {
         try {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', reqId);
-          await updateDoc(docRef, { status });
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', reqId), { status });
         } catch (err) {
-          console.error('Update request status error:', err);
+          console.error('Update status error:', err);
           showToast('상태 변경 중 오류가 발생했습니다.');
           return;
         }
       } else {
         const target = accessRequests.find(r => r.id === reqId);
         if (target) target.status = status;
+        renderAdminPanel();
         renderAccessGate();
       }
-      showToast(status === 'approved' ? '입장을 승인했습니다!' : '입장을 보류 처리했습니다.');
+      showToast(status === 'approved' ? '입장이 승인되었습니다.' : '입장이 보류되었습니다.');
     }
 
     // ---------------------------------------------------------
-    // 1-2. 사이트 커스터마이즈 모달 로직
+    // 1-3. 사이트 커스터마이즈
     // ---------------------------------------------------------
     function applySiteConfig() {
-      const badgeEl = document.querySelector('#app-shell header .inline-flex.items-center.gap-1\\.5');
-      if (badgeEl && siteConfig.badge) {
-        badgeEl.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>${escapeHtml(siteConfig.badge)}`;
-      }
-      const h1El = document.querySelector('#app-shell header h1');
-      if (h1El && siteConfig.title1 && siteConfig.title2) {
-        h1El.innerHTML = `${escapeHtml(siteConfig.title1)}<br /><span class="bg-gradient-to-r from-blue-300 to-indigo-200 bg-clip-text text-transparent">${escapeHtml(siteConfig.title2)}</span>`;
-      }
-      const subEl = document.querySelector('#app-shell header p');
-      if (subEl && siteConfig.subtitle) subEl.textContent = siteConfig.subtitle;
-
-      if (siteConfig.tabs) {
-        Object.entries(siteConfig.tabs).forEach(([key, label]) => {
-          const btn = document.querySelector(`.tab-btn[data-tab="${key}"]`);
+      const cfg = siteConfig || DEFAULT_SITE_CONFIG;
+      if (cfg.tabs) {
+        Object.entries(cfg.tabs).forEach(([tabKey, label]) => {
+          const btn = document.querySelector(`.tab-btn[data-tab="${tabKey}"]`);
           if (btn && label) btn.textContent = label;
         });
       }
     }
 
     function openCustomizeModal() {
-      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
-      setVal('cust-badge', siteConfig.badge);
-      setVal('cust-title1', siteConfig.title1);
-      setVal('cust-title2', siteConfig.title2);
-      setVal('cust-subtitle', siteConfig.subtitle);
-      Object.keys(DEFAULT_SITE_CONFIG.tabs).forEach(k => setVal(`cust-tab-${k}`, siteConfig.tabs?.[k] || DEFAULT_SITE_CONFIG.tabs[k]));
-
+      const cfg = siteConfig || DEFAULT_SITE_CONFIG;
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      setVal('cust-badge', cfg.badge);
+      setVal('cust-title1', cfg.title1);
+      setVal('cust-title2', cfg.title2);
+      setVal('cust-subtitle', cfg.subtitle);
+      if (cfg.tabs) {
+        setVal('cust-tab-notices', cfg.tabs.notices);
+        setVal('cust-tab-leaders', cfg.tabs.leaders);
+        setVal('cust-tab-calendar', cfg.tabs.calendar);
+        setVal('cust-tab-coffee', cfg.tabs.coffee);
+        setVal('cust-tab-hrnews', cfg.tabs.hrnews);
+        setVal('cust-tab-poll', cfg.tabs.poll);
+        setVal('cust-tab-suggest', cfg.tabs.suggest);
+      }
       const modal = document.getElementById('customize-modal');
       if (!modal) return;
       modal.classList.remove('hidden');
@@ -1658,7 +1476,7 @@
     async function handleCustomizeSubmit(event) {
       event.preventDefault();
       const getVal = (id, fallback) => document.getElementById(id)?.value.trim() || fallback;
-      const newConfig = {
+      const nextCfg = {
         badge: getVal('cust-badge', DEFAULT_SITE_CONFIG.badge),
         title1: getVal('cust-title1', DEFAULT_SITE_CONFIG.title1),
         title2: getVal('cust-title2', DEFAULT_SITE_CONFIG.title2),
@@ -1673,22 +1491,17 @@
           suggest: getVal('cust-tab-suggest', DEFAULT_SITE_CONFIG.tabs.suggest)
         }
       };
-
-      siteConfig = newConfig;
+      siteConfig = nextCfg;
       applySiteConfig();
-
       if (useFirebase && db && currentUser) {
         try {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'config', 'site');
-          await setDoc(docRef, newConfig);
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'main'), nextCfg);
         } catch (err) {
           console.error('Save site config error:', err);
-          showToast('저장 중 오류가 발생했습니다.');
-          return;
         }
       }
       closeCustomizeModal();
-      showToast('사이트 설정이 저장 및 반영되었습니다!');
+      showToast('사이트 설정이 저장되었습니다!');
     }
 
     async function resetSiteConfig() {
@@ -1696,31 +1509,37 @@
       applySiteConfig();
       if (useFirebase && db && currentUser) {
         try {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'config', 'site');
-          await setDoc(docRef, siteConfig);
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'main'), siteConfig);
         } catch (err) {
           console.error('Reset site config error:', err);
         }
       }
       closeCustomizeModal();
-      showToast('기본 설정으로 복원되었습니다.');
+      showToast('기본값으로 복원되었습니다.');
     }
 
     // ---------------------------------------------------------
-    // 1-3. Firebase 초기화 및 실시간 동기화
+    // 1-4. SRT / GTX-A 시간표 스텁 (오류 방지)
+    // ---------------------------------------------------------
+    function renderSrtRoute() {}
+    function switchSrtRoute() {}
+
+    // ---------------------------------------------------------
+    // 1-5. Firebase 초기화 및 실시간 구독
     // ---------------------------------------------------------
     async function initFirebase() {
       const syncEl = document.getElementById('sync-status');
       try {
-        const cfg = (typeof __firebase_config !== 'undefined')
+        const config = (typeof __firebase_config !== 'undefined' && __firebase_config)
           ? JSON.parse(__firebase_config)
           : EXTERNAL_FIREBASE_CONFIG;
-        if (!cfg || !cfg.apiKey) throw new Error('No firebase config');
-
-        const app = initializeApp(cfg);
+        if (!config || !config.apiKey) {
+          if (syncEl) syncEl.textContent = '로컬 모드';
+          return;
+        }
+        const app = initializeApp(config);
         auth = getAuth(app);
         db = getFirestore(app);
-
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           const cred = await signInWithCustomToken(auth, __initial_auth_token);
           currentUser = cred.user;
@@ -1734,6 +1553,11 @@
         onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'access_requests'), (snap) => {
           accessRequests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           renderAccessGate();
+          renderAdminPanel();
+        });
+        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'notices'), (snap) => {
+          notices = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+          renderNotices();
         });
         onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'vacations'), (snap) => {
           vacations = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1743,19 +1567,11 @@
           leaderPosts = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
           renderLeaderPosts();
         });
-        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'notices'), (snap) => {
-          notices = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-          renderNotices();
-        });
-        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'polls'), (snap) => {
-          polls = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-          renderPoll();
-        });
         onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'coffee_menus'), (snap) => {
           if (!snap.empty) {
             coffeeMenus = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
-            renderCoffeeBoard();
           }
+          renderCoffeeBoard();
         });
         onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'coffee_orders'), (snap) => {
           coffeeOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1765,17 +1581,360 @@
           coffeeHistory = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.updatedAtMs || 0) - (a.updatedAtMs || 0));
           renderCoffeeHistory();
         });
-        onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'config', 'site'), (snap) => {
+        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'polls'), (snap) => {
+          polls = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+          renderPoll();
+        });
+        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'suggestions'), (snap) => {
+          suggestions = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+          renderAdminSuggestions();
+        });
+        onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'main'), (snap) => {
           if (snap.exists()) {
-            siteConfig = { ...DEFAULT_SITE_CONFIG, ...snap.data() };
+            siteConfig = snap.data();
             applySiteConfig();
           }
         });
       } catch (err) {
-        console.warn('Firebase fallback to local mode:', err);
-        useFirebase = false;
-        if (syncEl) syncEl.textContent = '로컬 미리보기 모드';
+        console.error('Firebase init error:', err);
+        if (syncEl) syncEl.textContent = '로컬 모드';
       }
+    }
+
+    // ---------------------------------------------------------
+    // 2-1. 공지사항 목록 렌더링
+    // ---------------------------------------------------------
+    function renderNotices() {
+      const listEl = document.getElementById('notices-list');
+      if (!listEl) return;
+
+      if (notices.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-8 rounded-2xl border border-dashed border-slate-200 bg-slate-50">등록된 공지사항이 없습니다. 우측 상단 [공지 작성]으로 첫 공지를 올려보세요!</p>';
+        return;
+      }
+
+      listEl.innerHTML = notices.map(n => {
+        const badgeCls = NOTICE_BADGE_STYLES[n.badge] || 'bg-indigo-50 text-indigo-700';
+        return `
+          <article class="rounded-2xl border border-slate-200/80 bg-slate-50/60 hover:bg-indigo-50/40 hover:border-indigo-200 p-4 transition-all cursor-pointer" onclick="openNoticeModal('${n.id}')">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-1.5">
+                <span class="rounded-full px-2 py-0.5 text-[10px] font-extrabold ${badgeCls}">${escapeHtml(n.badge || '공지')}</span>
+                <span class="text-[11px] font-medium text-slate-400">${escapeHtml(n.date || '')}</span>
+              </div>
+              <button type="button" onclick="event.stopPropagation(); deleteNotice('${n.id}')" title="삭제"
+                class="shrink-0 rounded-lg p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-500 transition-colors">
+                ✕
+              </button>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-navy-900 mb-1">${escapeHtml(n.title)}</h3>
+            <p class="text-xs text-slate-500 line-clamp-2">${escapeHtml(n.summary || n.body || '')}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 2-1-2. 커피 메뉴 취합 보드 렌더링 및 제어
+    // ---------------------------------------------------------
+    function renderCoffeeBoard() {
+      const gridEl = document.getElementById('coffee-menu-grid');
+      const summaryEl = document.getElementById('coffee-summary-list');
+      const totalBadge = document.getElementById('coffee-total-badge');
+      const myStatusEl = document.getElementById('coffee-my-status');
+      const userNameInput = document.getElementById('coffee-user-name');
+      const currentName = userNameInput ? userNameInput.value.trim() : '';
+
+      if (totalBadge) totalBadge.textContent = `총 ${coffeeOrders.length}잔`;
+
+      const myOrder = currentName ? coffeeOrders.find(o => o.userName === currentName) : null;
+      if (myStatusEl) {
+        myStatusEl.textContent = myOrder ? `내 선택: ${myOrder.menuName}` : '메뉴를 선택해 주세요';
+      }
+
+      if (gridEl) {
+        gridEl.innerHTML = coffeeMenus.map(m => {
+          const count = coffeeOrders.filter(o => o.menuName === m.name).length;
+          const isMine = myOrder && myOrder.menuName === m.name;
+          return `
+            <div class="relative group">
+              <button type="button" onclick="selectCoffeeMenu('${escapeHtml(m.name)}')"
+                class="w-full rounded-2xl border p-3 text-left transition-all active:scale-[0.98] ${
+                  isMine
+                    ? 'border-amber-500 bg-amber-50 ring-2 ring-amber-500/20'
+                    : 'border-slate-200 bg-white hover:border-amber-300'
+                }">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-xs sm:text-sm font-bold text-navy-900 truncate">${escapeHtml(m.name)}</span>
+                  ${count > 0 ? `<span class="shrink-0 rounded-full bg-amber-500 px-1.5 py-0.5 text-[10px] font-extrabold text-white">${count}</span>` : ''}
+                </div>
+              </button>
+              <button type="button" onclick="event.stopPropagation(); deleteCoffeeMenu('${m.id}')" title="메뉴 삭제"
+                class="hidden group-hover:flex absolute -top-1.5 -right-1.5 h-5 w-5 items-center justify-center rounded-full bg-slate-800 text-[10px] text-white shadow">
+                ✕
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (summaryEl) {
+        if (coffeeOrders.length === 0) {
+          summaryEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-2">아직 취합된 주문이 없습니다.</p>';
+        } else {
+          const grouped = {};
+          coffeeOrders.forEach(o => {
+            if (!grouped[o.menuName]) grouped[o.menuName] = [];
+            grouped[o.menuName].push(o);
+          });
+          summaryEl.innerHTML = Object.entries(grouped).map(([menuName, orders]) => `
+            <div class="rounded-xl bg-white border border-amber-200/70 px-3 py-2">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs sm:text-sm font-extrabold text-navy-900">${escapeHtml(menuName)}</span>
+                <span class="text-xs font-extrabold text-amber-600">${orders.length}잔</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                ${orders.map(o => `
+                  <span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                    ${escapeHtml(o.userName)}
+                    <button type="button" onclick="removeCoffeeOrder('${o.id}')" class="text-slate-400 hover:text-rose-500">✕</button>
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      renderCoffeeHistory();
+    }
+
+    function renderCoffeeHistory() {
+      const histEl = document.getElementById('coffee-history-list');
+      if (!histEl) return;
+      if (coffeeHistory.length === 0) {
+        histEl.innerHTML = '<p class="text-xs text-slate-400 w-full text-center py-2">저장된 이전 주문 이력이 없습니다.</p>';
+        return;
+      }
+      histEl.innerHTML = coffeeHistory.slice(0, 30).map(h => `
+        <button type="button" onclick="addCoffeeOrderFromHistory('${escapeHtml(h.userName)}', '${escapeHtml(h.menuName)}')"
+          class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white hover:border-amber-400 hover:bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 transition-colors">
+          <span>${escapeHtml(h.userName)}</span>
+          <span class="text-slate-400">·</span>
+          <span class="text-amber-700">${escapeHtml(h.menuName)}</span>
+          ${h.lastDate ? `<span class="text-[10px] text-slate-400">(${escapeHtml(h.lastDate)})</span>` : ''}
+          <span class="text-amber-600">+담기</span>
+        </button>
+      `).join('');
+    }
+
+    async function handleAddCoffeeMenu(event) {
+      event.preventDefault();
+      const input = document.getElementById('coffee-new-menu');
+      const name = input ? input.value.trim() : '';
+      if (!name) return;
+
+      const payload = { name, createdAtMs: Date.now() };
+      if (useFirebase && db && currentUser) {
+        try {
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'coffee_menus'), payload);
+        } catch (err) {
+          console.error('Add coffee menu error:', err);
+          showToast('메뉴 추가 중 오류가 발생했습니다.');
+          return;
+        }
+      } else {
+        coffeeMenus.push({ id: `cm-${Date.now()}`, ...payload });
+        renderCoffeeBoard();
+      }
+      if (input) input.value = '';
+      showToast(`'${name}' 메뉴가 추가되었습니다!`);
+    }
+
+    async function deleteCoffeeMenu(menuId) {
+      if (useFirebase && db && currentUser) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'coffee_menus', menuId));
+        } catch (err) {
+          console.error('Delete coffee menu error:', err);
+        }
+      } else {
+        coffeeMenus = coffeeMenus.filter(m => m.id !== menuId);
+        renderCoffeeBoard();
+      }
+    }
+
+    async function selectCoffeeMenu(menuName) {
+      const userNameInput = document.getElementById('coffee-user-name');
+      const userName = userNameInput ? userNameInput.value.trim() : '';
+      if (!userName) {
+        showToast('먼저 주문자 이름을 입력해 주세요!');
+        userNameInput?.focus();
+        return;
+      }
+
+      const existing = coffeeOrders.find(o => o.userName === userName);
+      if (useFirebase && db && currentUser) {
+        try {
+          if (existing) {
+            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'coffee_orders', existing.id), { menuName });
+          } else {
+            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'coffee_orders'), { userName, menuName, createdAtMs: Date.now() });
+          }
+        } catch (err) {
+          console.error('Select coffee menu error:', err);
+          showToast('주문 저장 중 오류가 발생했습니다.');
+          return;
+        }
+      } else {
+        if (existing) {
+          existing.menuName = menuName;
+        } else {
+          coffeeOrders.push({ id: `co-${Date.now()}`, userName, menuName });
+        }
+        renderCoffeeBoard();
+      }
+      showToast(`${userName}님: ${menuName} 선택 완료!`);
+    }
+
+    async function removeCoffeeOrder(orderId) {
+      if (useFirebase && db && currentUser) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'coffee_orders', orderId));
+        } catch (err) {
+          console.error('Remove coffee order error:', err);
+        }
+      } else {
+        coffeeOrders = coffeeOrders.filter(o => o.id !== orderId);
+        renderCoffeeBoard();
+      }
+    }
+
+    function copyCoffeeSummary() {
+      if (coffeeOrders.length === 0) {
+        showToast('복사할 주문 내역이 없습니다.');
+        return;
+      }
+      const grouped = {};
+      coffeeOrders.forEach(o => {
+        if (!grouped[o.menuName]) grouped[o.menuName] = [];
+        grouped[o.menuName].push(o.userName);
+      });
+      const lines = Object.entries(grouped).map(([m, names]) => `- ${m} ${names.length}잔 (${names.join(', ')})`);
+      const text = `[커피 주문 취합 - 총 ${coffeeOrders.length}잔]\n${lines.join('\n')}`;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('주문 내역이 클립보드에 복사되었습니다!');
+      } catch (err) {
+        showToast('복사에 실패했습니다.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function handleResetCoffeeOrders() {
+      if (coffeeOrders.length === 0) {
+        showToast('비울 주문 내역이 없습니다.');
+        return;
+      }
+      const modal = document.getElementById('coffee-reset-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCoffeeResetModal() {
+      const modal = document.getElementById('coffee-reset-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeCoffeeResetModalBackdrop(event) {
+      if (event.target.id === 'coffee-reset-modal') closeCoffeeResetModal();
+    }
+
+    async function confirmResetCoffeeOrders() {
+      const now = new Date();
+      const lastDate = `${now.getMonth() + 1}/${now.getDate()}`;
+      const snapshot = [...coffeeOrders];
+
+      if (useFirebase && db && currentUser) {
+        try {
+          for (const o of snapshot) {
+            const histId = encodeURIComponent(o.userName).replace(/%/g, '_');
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'coffee_history', histId), {
+              userName: o.userName,
+              menuName: o.menuName,
+              lastDate,
+              updatedAtMs: Date.now()
+            });
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'coffee_orders', o.id));
+          }
+        } catch (err) {
+          console.error('Reset coffee orders error:', err);
+          showToast('초기화 중 오류가 발생했습니다.');
+          return;
+        }
+      } else {
+        snapshot.forEach(o => {
+          const idx = coffeeHistory.findIndex(h => h.userName === o.userName);
+          const item = { id: `ch-${o.userName}`, userName: o.userName, menuName: o.menuName, lastDate, updatedAtMs: Date.now() };
+          if (idx >= 0) coffeeHistory[idx] = item;
+          else coffeeHistory.unshift(item);
+        });
+        coffeeOrders = [];
+        renderCoffeeBoard();
+      }
+
+      closeCoffeeResetModal();
+      showToast('주문 내역을 이력에 저장하고 초기화했습니다!');
+    }
+
+    async function addCoffeeOrderFromHistory(userName, menuName) {
+      const existing = coffeeOrders.find(o => o.userName === userName);
+      if (useFirebase && db && currentUser) {
+        try {
+          if (existing) {
+            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'coffee_orders', existing.id), { menuName });
+          } else {
+            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'coffee_orders'), { userName, menuName, createdAtMs: Date.now() });
+          }
+        } catch (err) {
+          console.error('Add from history error:', err);
+          showToast('담기 중 오류가 발생했습니다.');
+          return;
+        }
+      } else {
+        if (existing) existing.menuName = menuName;
+        else coffeeOrders.push({ id: `co-${Date.now()}`, userName, menuName });
+        renderCoffeeBoard();
+      }
+      showToast(`${userName}님(${menuName}) 대신 담기 완료!`);
+    }
+
+    async function clearCoffeeHistory() {
+      if (useFirebase && db && currentUser) {
+        try {
+          for (const h of coffeeHistory) {
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'coffee_history', h.id));
+          }
+        } catch (err) {
+          console.error('Clear history error:', err);
+        }
+      } else {
+        coffeeHistory = [];
+        renderCoffeeHistory();
+      }
+      showToast('이전 주문 이력을 비웠습니다.');
     }
 
     // ---------------------------------------------------------
@@ -2112,538 +2271,64 @@
       fetchHrNews(true);
     }
 
-    async function fetchRssItemsByQuery(queryText, maxDays) {
-      const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(queryText)}&hl=ko&gl=KR&ceid=KR:ko`;
-      let rawItems = [];
-
-      // 1차 시도: rss2json
-      try {
-        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
-        const res = await fetch(apiUrl);
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data.items) && data.items.length > 0) {
-            rawItems = data.items;
-          }
-        }
-      } catch (e) {
-        console.warn('rss2json fallback triggered:', e);
-      }
-
-      // 2차 백업 시도: allorigins 프록시 + XML 직접 파싱
-      if (rawItems.length === 0) {
-        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`;
-        const res = await fetch(proxyUrl);
-        if (!res.ok) throw new Error('RSS proxy fetch failed');
-        const xmlText = await res.text();
-        const xmlDoc = new DOMParser().parseFromString(xmlText, 'text/xml');
-        rawItems = Array.from(xmlDoc.querySelectorAll('item')).map(node => ({
-          title: node.querySelector('title')?.textContent || '',
-          link: node.querySelector('link')?.textContent || '',
-          pubDate: node.querySelector('pubDate')?.textContent || ''
-        }));
-      }
-
-      const cutoffMs = Date.now() - (maxDays + 1) * 24 * 60 * 60 * 1000;
-      const seenTitles = new Set();
-
-      return rawItems
-        .map(item => ({
-          ...item,
-          timestamp: parseRssDateToMs(item.pubDate)
-        }))
-        .filter(item => {
-          if (!item.timestamp || item.timestamp < cutoffMs) return false;
-          const key = (item.title || '').trim();
-          if (!key || seenTitles.has(key)) return false;
-          seenTitles.add(key);
-          return true;
-        })
-        .sort((a, b) => b.timestamp - a.timestamp);
-    }
-
-    async function fetchHrNews(force = false) {
-      if (isHrNewsLoading) return;
-      if (hrNewsLoaded && !force) return;
-
+    function fetchHrNews() {
       const listEl = document.getElementById('hrnews-list');
       const statusEl = document.getElementById('hrnews-sync-status');
       const updatedEl = document.getElementById('hrnews-updated-at');
       const moreLinkEl = document.getElementById('hrnews-more-link');
-      const iconEl = document.getElementById('hrnews-refresh-icon');
       const cfg = HR_NEWS_QUERIES[activeHrFilter] || HR_NEWS_QUERIES.group;
       const periodCfg = HR_PERIOD_DAYS[activeHrPeriod] || HR_PERIOD_DAYS['1d'];
+      const pdVal = activeHrPeriod === '1d' ? '4' : '2';
+      const naverQuery = cfg.query.replace(/"/g, '').replace(/\s+OR\s+/g, ' ');
+      // sort=0: 관련도순, pd=4: 최근 1일, pd=2: 최근 3일
+      const naverNewsUrl = `https://search.naver.com/search.naver?where=news&query=${encodeURIComponent(naverQuery)}&sort=0&pd=${pdVal}`;
 
-      // 괄호로 감싸서 모든 OR 키워드에 when 기간 필터가 정확히 적용되도록 구성
-      const scopedQuery = `(${cfg.query}) when:${activeHrPeriod}`;
-      const googleNewsUrl = `https://news.google.com/search?q=${encodeURIComponent(scopedQuery)}&hl=ko&gl=KR&ceid=KR:ko`;
+      hrNewsLoaded = true;
+      if (statusEl) statusEl.textContent = `● ${cfg.label} · ${periodCfg.label} · 관련도순`;
+      if (updatedEl) updatedEl.textContent = '네이버 뉴스 관련도순 검색 연결';
+      if (moreLinkEl) moreLinkEl.href = naverNewsUrl;
 
-      if (moreLinkEl) moreLinkEl.href = googleNewsUrl;
-      isHrNewsLoading = true;
-      if (iconEl) iconEl.classList.add('animate-spin');
-      if (statusEl) statusEl.textContent = `${cfg.label} · ${periodCfg.label} 최신 기사 불러오는 중...`;
-      if (listEl) {
-        listEl.innerHTML = '<div class="rounded-2xl bg-slate-50 border border-slate-100 py-8 text-center text-xs font-semibold text-slate-400">최신순으로 기사를 정리하고 있습니다...</div>';
-      }
-
-      try {
-        let usedPeriodLabel = periodCfg.label;
-        let items = await fetchRssItemsByQuery(scopedQuery, periodCfg.days);
-
-        // 선택한 기간(1일)에 기사가 없으면 자동으로 최근 3일로 확장 검색
-        if (items.length === 0 && activeHrPeriod !== '3d') {
-          const fallbackQuery = `(${cfg.query}) when:3d`;
-          items = await fetchRssItemsByQuery(fallbackQuery, 3);
-          usedPeriodLabel = `${periodCfg.label} 기사 없음 → 최근 3일`;
-        }
-
-        items = items.slice(0, 10);
-        hrNewsItems = items;
-        hrNewsLoaded = true;
-
-        if (listEl) {
-          if (items.length === 0) {
-            listEl.innerHTML = `
-              <div class="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 py-8 text-center space-y-2">
-                <p class="text-xs sm:text-sm font-bold text-slate-500">최근 3일 내 등록된 ${escapeHtml(cfg.label)} 관련 기사가 없습니다.</p>
-                <a href="${googleNewsUrl}" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-700">
-                  구글 뉴스에서 직접 검색하기 ↗
-                </a>
-              </div>
-            `;
-          } else {
-            const nowMs = Date.now();
-            listEl.innerHTML = items.map(item => {
-              const rawTitle = item.title || '';
-              const parts = rawTitle.split(' - ');
-              const source = parts.length > 1 ? parts.pop() : '뉴스';
-              const cleanTitle = parts.join(' - ') || rawTitle;
-              const relTime = formatRelativeKst(item.timestamp);
-              const isNew = (nowMs - item.timestamp) < 24 * 60 * 60 * 1000;
-              return `
-                <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer"
-                  class="block rounded-2xl border border-slate-200/80 bg-slate-50/60 hover:bg-indigo-50/40 hover:border-indigo-200 p-4 transition-all">
-                  <div class="flex items-center justify-between gap-2 mb-1">
-                    <div class="flex items-center gap-1.5 min-w-0">
-                      ${isNew ? '<span class="shrink-0 rounded-md bg-rose-500 px-1.5 py-0.5 text-[9px] font-extrabold text-white">NEW</span>' : ''}
-                      <span class="truncate rounded-full bg-sky-100 text-sky-700 px-2 py-0.5 text-[10px] font-extrabold">${escapeHtml(source)}</span>
-                    </div>
-                    <span class="shrink-0 text-[11px] font-bold ${isNew ? 'text-indigo-600' : 'text-slate-400'}">${escapeHtml(relTime)}</span>
-                  </div>
-                  <h3 class="text-xs sm:text-sm font-bold text-navy-900 leading-snug">${escapeHtml(cleanTitle)}</h3>
-                </a>
-              `;
-            }).join('');
-          }
-        }
-        const now = new Date();
-        const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-        if (statusEl) statusEl.textContent = `● ${cfg.label} (${usedPeriodLabel} · 최신순)`;
-        if (updatedEl) updatedEl.textContent = `최근 업데이트 ${timeStr}`;
-      } catch (err) {
-        if (statusEl) statusEl.textContent = '외부 뉴스 바로가기 모드';
-        if (updatedEl) updatedEl.textContent = '구글 뉴스 실시간 검색 연결';
-        if (listEl) {
-          listEl.innerHTML = `
-            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center space-y-3">
-              <p class="text-xs sm:text-sm font-bold text-navy-900">네트워크 환경으로 인해 실시간 피드를 직접 불러오지 못했습니다.</p>
-              <p class="text-[11px] text-slate-500">아래 버튼을 누르면 <strong>${escapeHtml(cfg.label)}</strong> 최신 구글 뉴스를 바로 확인하실 수 있습니다.</p>
-              <a href="${googleNewsUrl}" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 rounded-xl bg-navy-900 hover:bg-slate-800 px-4 py-2.5 text-xs font-bold text-white transition-colors">
-                ${escapeHtml(cfg.label)} 실시간 뉴스 열기 ↗
-              </a>
-            </div>
-          `;
-        }
-      } finally {
-        isHrNewsLoading = false;
-        if (iconEl) iconEl.classList.remove('animate-spin');
-      }
-    }
-
-    // ---------------------------------------------------------
-    // 2-5. 커피 메뉴 취합 보드
-    // ---------------------------------------------------------
-    function renderCoffeeBoard() {
-      const gridEl = document.getElementById('coffee-menu-grid');
-      const summaryEl = document.getElementById('coffee-summary-list');
-      const totalBadge = document.getElementById('coffee-total-badge');
-      const myStatusEl = document.getElementById('coffee-my-status');
-      const userNameInput = document.getElementById('coffee-user-name');
-      if (!gridEl || !summaryEl) return;
-
-      const userName = userNameInput ? userNameInput.value.trim() : '';
-      const clientId = getCurrentClientId();
-      const myOrder = coffeeOrders.find(o => o.clientId === clientId || (userName && o.userName === userName));
-
-      if (totalBadge) totalBadge.textContent = `총 ${coffeeOrders.length}잔`;
-      if (myStatusEl) {
-        myStatusEl.textContent = myOrder ? `내 선택: ${myOrder.menuName}` : '메뉴를 선택해 주세요';
-      }
-
-      const countsByMenu = {};
-      coffeeOrders.forEach(o => {
-        countsByMenu[o.menuName] = (countsByMenu[o.menuName] || 0) + 1;
-      });
-
-      gridEl.innerHTML = coffeeMenus.map(menu => {
-        const cnt = countsByMenu[menu.name] || 0;
-        const isMine = myOrder && myOrder.menuName === menu.name;
-        return `
-          <div class="relative group">
-            <button type="button" onclick="selectCoffeeMenu('${escapeHtml(menu.name)}')"
-              class="w-full rounded-2xl border p-3 text-left transition-all active:scale-[0.98] ${
-                isMine
-                  ? 'border-amber-500 bg-amber-50 ring-2 ring-amber-500/20'
-                  : 'border-slate-200 bg-white hover:border-amber-300'
-              }">
-              <div class="flex items-center justify-between gap-1 pr-5">
-                <span class="text-xs sm:text-sm font-bold truncate ${isMine ? 'text-amber-900' : 'text-navy-900'}">${isMine ? '✓ ' : ''}${escapeHtml(menu.name)}</span>
-              </div>
-              <div class="mt-1 flex items-center justify-between">
-                <span class="text-[11px] font-semibold ${cnt > 0 ? 'text-amber-700' : 'text-slate-400'}">${cnt}잔 선택</span>
-              </div>
-            </button>
-            <button type="button" onclick="deleteCoffeeMenu('${menu.id}')" title="메뉴 삭제"
-              class="absolute right-2 top-2 rounded-lg p-1 text-slate-300 hover:bg-rose-50 hover:text-rose-500 transition-colors text-[11px]">
-              ✕
-            </button>
-          </div>
-        `;
-      }).join('');
-
-      if (coffeeOrders.length === 0) {
-        summaryEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">아직 주문한 팀원이 없습니다. 위 메뉴를 클릭해 보세요!</p>';
-        return;
-      }
-
-      const grouped = {};
-      coffeeOrders.forEach(o => {
-        if (!grouped[o.menuName]) grouped[o.menuName] = [];
-        grouped[o.menuName].push(o);
-      });
-
-      summaryEl.innerHTML = Object.entries(grouped)
-        .sort((a, b) => b[1].length - a[1].length)
-        .map(([menuName, orders]) => `
-          <div class="rounded-xl bg-white border border-amber-200/70 px-3.5 py-2.5">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-xs sm:text-sm font-extrabold text-navy-900">${escapeHtml(menuName)}</span>
-              <span class="rounded-full bg-amber-100 text-amber-800 px-2 py-0.5 text-[11px] font-extrabold">${orders.length}잔</span>
-            </div>
-            <div class="flex flex-wrap gap-1">
-              ${orders.map(o => `
-                <span class="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
-                  ${escapeHtml(o.userName)}
-                  <button type="button" onclick="removeCoffeeOrder('${o.id}')" class="text-slate-400 hover:text-rose-500" title="주문 취소">×</button>
-                </span>
-              `).join('')}
-            </div>
-          </div>
-        `).join('');
-      renderCoffeeHistory();
-    }
-
-    function renderCoffeeHistory() {
-      const histEl = document.getElementById('coffee-history-list');
-      if (!histEl) return;
-
-      if (!coffeeHistory || coffeeHistory.length === 0) {
-        histEl.innerHTML = '<p class="w-full text-xs text-slate-400 text-center py-2">아직 저장된 이전 주문 이력이 없습니다.</p>';
-        return;
-      }
-
-      histEl.innerHTML = coffeeHistory.map(h => `
-        <button type="button" onclick="addCoffeeOrderFromHistory('${escapeHtml(h.userName)}', '${escapeHtml(h.menuName)}')"
-          title="클릭하면 오늘 주문에 바로 담깁니다"
-          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white hover:border-amber-400 hover:bg-amber-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 transition-all active:scale-[0.98]">
-          <span class="font-extrabold text-navy-900">${escapeHtml(h.userName)}</span>
-          <span class="text-slate-400">·</span>
-          <span class="text-amber-700 font-bold">${escapeHtml(h.menuName)}</span>
-          ${h.lastDate ? `<span class="text-[10px] text-slate-400">(${escapeHtml(h.lastDate)})</span>` : ''}
-          <span class="ml-0.5 rounded bg-amber-100 px-1 py-0.2 text-[9px] font-extrabold text-amber-800">+담기</span>
-        </button>
-      `).join('');
-    }
-
-    async function addCoffeeOrderFromHistory(userName, menuName) {
-      const clientId = getCurrentClientId();
-      const orderKey = `${clientId}_${userName}`.replace(/[^\w가-힣-]/g, '_');
-      const payload = { clientId, userName, menuName, updatedAtMs: Date.now() };
-      if (useFirebase && db && currentUser) {
-        try {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'coffee_orders', orderKey);
-          await setDoc(docRef, payload);
-        } catch (err) {
-          console.error('Add from history error:', err);
-          showToast('주문 담기 중 오류가 발생했습니다.');
-          return;
-        }
-      } else {
-        coffeeOrders = coffeeOrders.filter(o => o.userName !== userName);
-        coffeeOrders.push({ id: orderKey, ...payload });
-        renderCoffeeBoard();
-      }
-      showToast(`${userName}님(${menuName})을 오늘 주문에 담았습니다!`);
-    }
-
-    async function clearCoffeeHistory() {
-      if (coffeeHistory.length === 0) {
-        showToast('비울 이력이 없습니다.');
-        return;
-      }
-      if (useFirebase && db && currentUser) {
-        try {
-          for (const h of coffeeHistory) {
-            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'coffee_history', h.id));
-          }
-        } catch (err) {
-          console.error('Clear history error:', err);
-          showToast('이력 비우기 중 오류가 발생했습니다.');
-          return;
-        }
-      } else {
-        coffeeHistory = [];
-        renderCoffeeHistory();
-      }
-      showToast('이전 주문 이력을 비웠습니다.');
-    }
-
-    async function handleAddCoffeeMenu(event) {
-      event.preventDefault();
-      const inputEl = document.getElementById('coffee-new-menu');
-      const name = inputEl ? inputEl.value.trim() : '';
-      if (!name) return;
-
-      if (coffeeMenus.some(m => m.name.toLowerCase() === name.toLowerCase())) {
-        showToast('이미 등록된 메뉴입니다.');
-        return;
-      }
-
-      const newMenu = { name, createdAtMs: Date.now() };
-      if (useFirebase && db && currentUser) {
-        try {
-          const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'coffee_menus');
-          await addDoc(colRef, newMenu);
-        } catch (err) {
-          console.error('Add coffee menu error:', err);
-          showToast('메뉴 추가 중 오류가 발생했습니다.');
-          return;
-        }
-      } else {
-        coffeeMenus.push({ id: `cm-local-${Date.now()}`, ...newMenu });
-        renderCoffeeBoard();
-      }
-
-      if (inputEl) inputEl.value = '';
-      showToast(`'${name}' 메뉴가 목록에 누적되었습니다!`);
-    }
-
-    async function deleteCoffeeMenu(menuId) {
-      if (useFirebase && db && currentUser) {
-        try {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'coffee_menus', menuId);
-          await deleteDoc(docRef);
-          showToast('메뉴가 삭제되었습니다.');
-        } catch (err) {
-          console.error('Delete coffee menu error:', err);
-        }
-      } else {
-        coffeeMenus = coffeeMenus.filter(m => m.id !== menuId);
-        renderCoffeeBoard();
-        showToast('메뉴가 삭제되었습니다.');
-      }
-    }
-
-    async function selectCoffeeMenu(menuName) {
-      const userNameInput = document.getElementById('coffee-user-name');
-      const userName = userNameInput ? userNameInput.value.trim() : '';
-      if (!userName) {
-        showToast('먼저 주문자 이름을 입력해 주세요!');
-        userNameInput?.focus();
-        return;
-      }
-
-      const clientId = getCurrentClientId();
-      const orderKey = `${clientId}_${userName}`.replace(/[^\w가-힣-]/g, '_');
-      const existing = coffeeOrders.find(o => o.id === orderKey || (o.clientId === clientId && o.userName === userName));
-
-      if (existing && existing.menuName === menuName) {
-        await removeCoffeeOrder(existing.id);
-        return;
-      }
-
-      const payload = { clientId, userName, menuName, updatedAtMs: Date.now() };
-      if (useFirebase && db && currentUser) {
-        try {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'coffee_orders', orderKey);
-          await setDoc(docRef, payload);
-        } catch (err) {
-          console.error('Select coffee error:', err);
-          showToast('주문 반영 중 오류가 발생했습니다.');
-          return;
-        }
-      } else {
-        coffeeOrders = coffeeOrders.filter(o => o.id !== orderKey);
-        coffeeOrders.push({ id: orderKey, ...payload });
-        renderCoffeeBoard();
-      }
-      showToast(`${userName}님: ${menuName} 선택 완료!`);
-    }
-
-    async function removeCoffeeOrder(orderId) {
-      if (useFirebase && db && currentUser) {
-        try {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'coffee_orders', orderId);
-          await deleteDoc(docRef);
-        } catch (err) {
-          console.error('Remove coffee order error:', err);
-        }
-      } else {
-        coffeeOrders = coffeeOrders.filter(o => o.id !== orderId);
-        renderCoffeeBoard();
-      }
-      showToast('커피 주문이 취소되었습니다.');
-    }
-
-    function copyCoffeeSummary() {
-      if (coffeeOrders.length === 0) {
-        showToast('복사할 주문 내역이 없습니다.');
-        return;
-      }
-      const grouped = {};
-      coffeeOrders.forEach(o => {
-        if (!grouped[o.menuName]) grouped[o.menuName] = [];
-        grouped[o.menuName].push(o.userName);
-      });
-      const lines = [`☕ People팀 커피 주문 (총 ${coffeeOrders.length}잔)`];
-      Object.entries(grouped)
-        .sort((a, b) => b[1].length - a[1].length)
-        .forEach(([menu, names]) => {
-          lines.push(`• ${menu} ${names.length}잔 (${names.join(', ')})`);
-        });
-      const text = lines.join('\n');
-
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('주문 내역이 클립보드에 복사되었습니다!');
-      } catch (e) {
-        showToast('복사에 실패했습니다.');
-      }
-      document.body.removeChild(textarea);
-    }
-
-    async function handleResetCoffeeOrders() {
-      if (coffeeOrders.length === 0) {
-        showToast('초기화할 주문 내역이 없습니다.');
-        return;
-      }
-      const modal = document.getElementById('coffee-reset-modal');
-      if (!modal) return;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeCoffeeResetModal() {
-      const modal = document.getElementById('coffee-reset-modal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    function closeCoffeeResetModalBackdrop(event) {
-      if (event.target.id === 'coffee-reset-modal') closeCoffeeResetModal();
-    }
-
-    async function confirmResetCoffeeOrders() {
-      closeCoffeeResetModal();
-      const now = new Date();
-      const lastDate = `${now.getMonth() + 1}/${now.getDate()}`;
-
-      // 1) 현재 주문 내역을 최근 주문 이력에 자동 저장
-      if (useFirebase && db && currentUser) {
-        try {
-          for (const o of coffeeOrders) {
-            const histKey = o.userName.replace(/[^\w가-힣-]/g, '_');
-            const histRef = doc(db, 'artifacts', appId, 'public', 'data', 'coffee_history', histKey);
-            await setDoc(histRef, {
-              userName: o.userName,
-              menuName: o.menuName,
-              lastDate,
-              updatedAtMs: Date.now()
-            });
-            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'coffee_orders', o.id));
-          }
-        } catch (err) {
-          console.error('Reset coffee orders error:', err);
-          showToast('초기화 중 오류가 발생했습니다.');
-          return;
-        }
-      } else {
-        coffeeOrders.forEach(o => {
-          coffeeHistory = coffeeHistory.filter(h => h.userName !== o.userName);
-          coffeeHistory.unshift({
-            id: o.userName,
-            userName: o.userName,
-            menuName: o.menuName,
-            lastDate,
-            updatedAtMs: Date.now()
-          });
-        });
-        coffeeOrders = [];
-        renderCoffeeBoard();
-      }
-      showToast('주문 내역을 이력에 저장하고 초기화했습니다!');
-    }
-
-    // ---------------------------------------------------------
-    // 4. 공지사항 렌더링 및 작성/삭제/상세 모달 제어
-    // ---------------------------------------------------------
-    function renderNotices() {
-      const listEl = document.getElementById('notices-list');
       if (!listEl) return;
 
-      if (!notices || notices.length === 0) {
-        listEl.innerHTML = `
-          <div class="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 py-10 text-center">
-            <p class="text-xs sm:text-sm font-bold text-slate-500">아직 등록된 공지사항이 없습니다.</p>
-            <p class="mt-1 text-[11px] text-slate-400">우측 상단 [공지 작성] 버튼을 눌러 첫 공지를 올려보세요!</p>
-          </div>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = notices.map(item => {
-        const badgeClass = NOTICE_BADGE_STYLES[item.badge] || item.badgeClass || 'bg-indigo-50 text-indigo-700';
+      const quickCards = Object.entries(HR_NEWS_QUERIES).map(([key, item]) => {
+        const q = item.query.replace(/"/g, '').replace(/\s+OR\s+/g, ' ');
+        const nUrl = `https://search.naver.com/search.naver?where=news&query=${encodeURIComponent(q)}&sort=0&pd=${pdVal}`;
+        const isCurrent = key === activeHrFilter;
         return `
-          <div role="button" tabindex="0" onclick="openNoticeModal('${item.id}')"
-            class="w-full rounded-2xl border border-slate-200/80 bg-slate-50/60 hover:bg-indigo-50/40 hover:border-indigo-200 p-4 text-left transition-all cursor-pointer active:scale-[0.99]">
-            <div class="flex items-start justify-between gap-2 mb-1.5">
-              <div class="flex items-center gap-2">
-                <span class="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${badgeClass}">${escapeHtml(item.badge || '공지')}</span>
-                <span class="text-[11px] font-medium text-slate-400">${escapeHtml(item.date || '')}</span>
-              </div>
-              <button type="button" onclick="event.stopPropagation(); deleteNotice('${item.id}')" title="공지 삭제"
-                class="shrink-0 rounded-lg p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-500 transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                </svg>
-              </button>
-            </div>
-            <h3 class="text-sm sm:text-base font-extrabold text-navy-900 leading-snug">${escapeHtml(item.title)}</h3>
-            <p class="mt-1 text-xs text-slate-500 line-clamp-2">${escapeHtml(item.summary || '')}</p>
-          </div>
+          <a href="${nUrl}" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-between gap-2 rounded-2xl border p-3 transition-all ${
+              isCurrent
+                ? 'border-emerald-300 bg-emerald-50/70 text-emerald-900 shadow-sm'
+                : 'border-slate-200/80 bg-white hover:border-emerald-200 hover:bg-slate-50 text-navy-900'
+            }">
+            <span class="text-xs font-extrabold truncate">${escapeHtml(item.label)}</span>
+            <span class="shrink-0 text-[11px] font-bold ${isCurrent ? 'text-emerald-600' : 'text-slate-400'}">↗</span>
+          </a>
         `;
       }).join('');
+
+      listEl.innerHTML = `
+        <div class="rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-slate-50 to-emerald-50/40 p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="inline-block rounded-full bg-emerald-100 text-emerald-700 px-2.5 py-0.5 text-[10px] font-extrabold mb-1.5">${escapeHtml(periodCfg.label)} · 관련도순</span>
+              <h3 class="text-base font-extrabold text-navy-900">${escapeHtml(cfg.label)} 네이버 뉴스 보기</h3>
+            </div>
+          </div>
+          <a href="${naverNewsUrl}" target="_blank" rel="noopener noreferrer"
+            class="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] py-3 px-4 text-xs sm:text-sm font-bold text-white shadow-sm transition-all">
+            <span>네이버 뉴스에서 열기 (관련도순)</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div>
+          <p class="text-[11px] font-bold text-slate-400 mb-2 px-1">카테고리별 네이버 뉴스 즉시 이동 (${escapeHtml(periodCfg.label)} · 관련도순)</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            ${quickCards}
+          </div>
+        </div>
+      `;
     }
 
     function openNoticeModal(noticeId) {
@@ -2766,19 +2451,93 @@
     }
 
     // ---------------------------------------------------------
-    // 5. 실시간 취향 투표 렌더링 및 생성/삭제/참여 제어
+    // 7. 익명 건의함 제출 처리 & 관리자 전용 목록
+    // ---------------------------------------------------------
+    function renderAdminSuggestions() {
+      const sectionEl = document.getElementById('admin-suggestions-section');
+      const countEl = document.getElementById('admin-suggestions-count');
+      const listEl = document.getElementById('admin-suggestions-list');
+      if (!sectionEl || !listEl) return;
+
+      sectionEl.classList.toggle('hidden', !isAdmin);
+      if (!isAdmin) return;
+
+      if (countEl) countEl.textContent = `${suggestions.length}건`;
+      if (suggestions.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-5 rounded-2xl border border-dashed border-slate-200 bg-slate-50">아직 접수된 익명 건의가 없습니다.</p>';
+        return;
+      }
+
+      listEl.innerHTML = suggestions.map(s => `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="rounded-full bg-purple-100 text-purple-700 px-2 py-0.5 text-[10px] font-extrabold">${escapeHtml(s.category || '기타 의견')}</span>
+              <span class="text-[10px] font-medium text-slate-400">${escapeHtml(s.createdAt || '')}</span>
+            </div>
+            <button type="button" onclick="deleteSuggestion('${s.id}')" title="삭제"
+              class="shrink-0 rounded-lg p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-500 transition-colors">
+              ✕
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm font-medium text-navy-900 whitespace-pre-line leading-relaxed">${escapeHtml(s.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    async function handleSuggestionSubmit(event) {
+      event.preventDefault();
+      const category = document.getElementById('suggest-category')?.value || '기타 의견';
+      const textEl = document.getElementById('suggest-text');
+      const text = textEl ? textEl.value.trim() : '';
+      if (!text) return;
+
+      const now = new Date();
+      const createdAt = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const payload = { category, text, createdAt, createdAtMs: Date.now() };
+
+      if (useFirebase && db && currentUser) {
+        try {
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'suggestions'), payload);
+        } catch (err) {
+          console.error('Add suggestion error:', err);
+          showToast('전달 중 오류가 발생했습니다.');
+          return;
+        }
+      } else {
+        suggestions.unshift({ id: `sug-local-${Date.now()}`, ...payload });
+        renderAdminSuggestions();
+      }
+
+      document.getElementById('suggestion-form')?.reset();
+      showToast(`[${category}] 소중한 의견이 익명으로 전달되었습니다!`);
+    }
+
+    async function deleteSuggestion(sugId) {
+      if (useFirebase && db && currentUser) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'suggestions', sugId));
+        } catch (err) {
+          console.error('Delete suggestion error:', err);
+          showToast('삭제 중 오류가 발생했습니다.');
+          return;
+        }
+      } else {
+        suggestions = suggestions.filter(s => s.id !== sugId);
+        renderAdminSuggestions();
+      }
+      showToast('건의글이 삭제되었습니다.');
+    }
+
+    // ---------------------------------------------------------
+    // 5-2. 실시간 취향 투표 렌더링 및 제어
     // ---------------------------------------------------------
     function renderPoll() {
       const container = document.getElementById('polls-list');
       if (!container) return;
 
-      if (!polls || polls.length === 0) {
-        container.innerHTML = `
-          <div class="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 py-10 text-center">
-            <p class="text-xs sm:text-sm font-bold text-slate-500">아직 등록된 투표가 없습니다.</p>
-            <p class="mt-1 text-[11px] text-slate-400">우측 상단 [투표 만들기] 버튼을 눌러 첫 투표를 만들어 보세요!</p>
-          </div>
-        `;
+      if (polls.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-400 text-center py-8 rounded-2xl border border-dashed border-slate-200 bg-slate-50">아직 등록된 투표가 없습니다. 우측 상단 [투표 만들기]로 시작해 보세요!</p>';
         return;
       }
 
@@ -2964,7 +2723,7 @@
 
       document.getElementById('poll-create-form')?.reset();
       closePollCreateModal();
-      showToast('새 취향 투표가 등록되었습니다!');
+      showToast('새 투표가 등록되었습니다!');
     }
 
     async function voteOnPoll(pollId, optionId) {
@@ -3068,20 +2827,6 @@
     }
 
     // ---------------------------------------------------------
-    // 7. 익명 건의함 제출 처리
-    // ---------------------------------------------------------
-    function handleSuggestionSubmit(event) {
-      event.preventDefault();
-      const category = document.getElementById('suggest-category')?.value || '기타 의견';
-      const textEl = document.getElementById('suggest-text');
-      const text = textEl ? textEl.value.trim() : '';
-      if (!text) return;
-
-      document.getElementById('suggestion-form')?.reset();
-      showToast(`[${category}] 소중한 의견이 익명으로 전달되었습니다!`);
-    }
-
-    // ---------------------------------------------------------
     // 8. 토스트 알림 표시
     // ---------------------------------------------------------
     function showToast(message) {
@@ -3168,6 +2913,7 @@
       voteOnPoll,
       deletePoll,
       handleSuggestionSubmit,
+      deleteSuggestion,
       showToast
     });
 
