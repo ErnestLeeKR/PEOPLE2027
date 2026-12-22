@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -167,37 +168,37 @@
 
       <div class="relative z-10">
         <!-- 상단 배지 및 관리자/사용자 상태 바 -->
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[11px] font-bold tracking-wide text-blue-200">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            2027 DISPLAY R&amp;D PEOPLE TEAM
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[11px] font-bold tracking-wide text-blue-200 whitespace-nowrap">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="hero-badge-text">2027 DISPLAY R&amp;D PEOPLE TEAM</span>
           </div>
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 shrink-0">
             <button id="header-customize-btn" type="button" onclick="openCustomizeModal()"
-              class="hidden inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/25 hover:bg-white/25 px-2.5 py-1 text-[11px] font-bold text-white transition-colors">
+              class="hidden whitespace-nowrap shrink-0 inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/25 hover:bg-white/25 px-2.5 py-1 text-[11px] font-bold text-white transition-colors">
               ⚙️ 편집
             </button>
             <button id="header-admin-btn" type="button" onclick="openAdminPanelModal()"
-              class="hidden inline-flex items-center gap-1 rounded-full bg-amber-400/20 border border-amber-300/40 hover:bg-amber-400/30 px-2.5 py-1 text-[11px] font-bold text-amber-200 transition-colors">
+              class="hidden whitespace-nowrap shrink-0 inline-flex items-center gap-1 rounded-full bg-amber-400/20 border border-amber-300/40 hover:bg-amber-400/30 px-2.5 py-1 text-[11px] font-bold text-amber-200 transition-colors">
               승인 관리
               <span id="header-pending-badge" class="rounded-full bg-rose-500 px-1.5 py-0.2 text-[10px] font-extrabold text-white">0</span>
             </button>
             <button id="header-admin-login-btn" type="button" onclick="openAdminLoginModal()"
-              class="rounded-full bg-white/10 hover:bg-white/20 px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition-colors">
+              class="whitespace-nowrap shrink-0 rounded-full bg-white/10 hover:bg-white/20 px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition-colors">
               관리자
             </button>
             <button id="header-logout-btn" type="button" onclick="logoutAdmin()"
-              class="hidden rounded-full bg-white/10 hover:bg-white/20 px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition-colors">
+              class="hidden whitespace-nowrap shrink-0 rounded-full bg-white/10 hover:bg-white/20 px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition-colors">
               나가기
             </button>
           </div>
         </div>
 
         <h1 class="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-snug">
-          하나로 뭉치는 우리,<br />
-          <span class="bg-gradient-to-r from-blue-300 to-indigo-200 bg-clip-text text-transparent">2027 디스플레이연구소 People팀</span>
+          <span id="hero-title-1">하나로 뭉치는 우리,</span><br />
+          <span id="hero-title-2" class="bg-gradient-to-r from-blue-300 to-indigo-200 bg-clip-text text-transparent">2027 디스플레이연구소 People팀</span>
         </h1>
-        <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <p id="hero-subtitle" class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
           소통과 이벤트, 휴가 공유, HR 뉴스, 출퇴근 정보까지 한눈에 확인하고 가볍게 참여해 보세요.
         </p>
       </div>
@@ -902,7 +903,7 @@
       <div class="flex items-center justify-between mb-4 shrink-0">
         <div>
           <h3 class="text-lg font-extrabold text-navy-900">입장 승인 관리</h3>
-          <p class="text-[11px] text-slate-400">팀원들의 입장 요청을 승인하거나 보류할 수 있습니다</p>
+          <p class="text-[11px] text-slate-400">팀원들의 입장 요청을 승인·보류하거나 목록에서 삭제할 수 있습니다</p>
         </div>
         <button type="button" onclick="closeAdminPanelModal()" class="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors">✕</button>
       </div>
@@ -1143,6 +1144,8 @@
     let isHrNewsLoading = false;
     const hrNewsCache = {};
     let toastTimer = null;
+    let pendingDeleteReqId = null;
+    let pendingDeleteTimer = null;
 
     // ---------------------------------------------------------
     // 1. 유틸리티 함수
@@ -1337,6 +1340,8 @@
     }
 
     function openAdminPanelModal() {
+      pendingDeleteReqId = null;
+      if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
       renderAdminPanel();
       const modal = document.getElementById('admin-panel-modal');
       if (!modal) return;
@@ -1346,6 +1351,8 @@
     }
 
     function closeAdminPanelModal() {
+      pendingDeleteReqId = null;
+      if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
       const modal = document.getElementById('admin-panel-modal');
       if (!modal) return;
       modal.classList.add('hidden');
@@ -1384,11 +1391,12 @@
             ? 'bg-rose-100 text-rose-700'
             : 'bg-amber-100 text-amber-700';
         const statusLabel = r.status === 'approved' ? '승인' : r.status === 'rejected' ? '보류' : '대기';
+        const isConfirmingDelete = pendingDeleteReqId === r.id;
         return `
           <div class="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <span class="rounded-full px-2 py-0.5 text-[10px] font-extrabold ${badgeCls}">${statusLabel}</span>
+                <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-extrabold ${badgeCls}">${statusLabel}</span>
                 <span class="text-xs sm:text-sm font-bold text-navy-900 truncate">${escapeHtml(r.name)}</span>
               </div>
             </div>
@@ -1398,8 +1406,16 @@
                 승인
               </button>
               <button type="button" onclick="updateRequestStatus('${r.id}', 'rejected')"
-                class="rounded-xl bg-rose-500 hover:bg-rose-600 px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors">
+                class="rounded-xl bg-amber-500 hover:bg-amber-600 px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors">
                 보류
+              </button>
+              <button type="button" onclick="requestDeleteAccess('${r.id}')"
+                class="rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition-colors ${
+                  isConfirmingDelete
+                    ? 'bg-rose-600 hover:bg-rose-700 text-white'
+                    : 'border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-500'
+                }">
+                ${isConfirmingDelete ? '정말 삭제?' : '삭제'}
               </button>
             </div>
           </div>
@@ -1408,6 +1424,9 @@
     }
 
     async function updateRequestStatus(reqId, status) {
+      pendingDeleteReqId = null;
+      if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
+
       if (useFirebase && db && currentUser) {
         try {
           await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', reqId), { status });
@@ -1425,11 +1444,55 @@
       showToast(status === 'approved' ? '입장이 승인되었습니다.' : '입장이 보류되었습니다.');
     }
 
+    async function requestDeleteAccess(reqId) {
+      if (pendingDeleteReqId !== reqId) {
+        pendingDeleteReqId = reqId;
+        if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
+        pendingDeleteTimer = setTimeout(() => {
+          pendingDeleteReqId = null;
+          renderAdminPanel();
+        }, 3500);
+        renderAdminPanel();
+        return;
+      }
+
+      pendingDeleteReqId = null;
+      if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
+      await deleteAccessRequest(reqId);
+    }
+
+    async function deleteAccessRequest(reqId) {
+      if (useFirebase && db && currentUser) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', reqId));
+        } catch (err) {
+          console.error('Delete access request error:', err);
+          showToast('삭제 중 오류가 발생했습니다.');
+          return;
+        }
+      } else {
+        accessRequests = accessRequests.filter(r => r.id !== reqId);
+        renderAdminPanel();
+        renderAccessGate();
+      }
+      showToast('해당 인원이 승인 목록에서 삭제되었습니다.');
+    }
+
     // ---------------------------------------------------------
     // 1-3. 사이트 커스터마이즈
     // ---------------------------------------------------------
     function applySiteConfig() {
       const cfg = siteConfig || DEFAULT_SITE_CONFIG;
+      const badgeEl = document.getElementById('hero-badge-text');
+      const title1El = document.getElementById('hero-title-1');
+      const title2El = document.getElementById('hero-title-2');
+      const subtitleEl = document.getElementById('hero-subtitle');
+
+      if (badgeEl && cfg.badge) badgeEl.textContent = cfg.badge;
+      if (title1El && cfg.title1) title1El.textContent = cfg.title1;
+      if (title2El && cfg.title2) title2El.textContent = cfg.title2;
+      if (subtitleEl && cfg.subtitle) subtitleEl.textContent = cfg.subtitle;
+
       if (cfg.tabs) {
         Object.entries(cfg.tabs).forEach(([tabKey, label]) => {
           const btn = document.querySelector(`.tab-btn[data-tab="${tabKey}"]`);
@@ -1994,12 +2057,6 @@
         const [y, m, d] = selectedDateStr.split('-');
         const selHoliday = KR_HOLIDAYS[selectedDateStr];
         dateLabelEl.textContent = `${y}년 ${Number(m)}월 ${Number(d)}일${selHoliday ? ` (${selHoliday})` : ''} 휴가자`;
-      }
-      gridEl.innerHTML = html;
-
-      if (dateLabelEl) {
-        const [y, m, d] = selectedDateStr.split('-');
-        dateLabelEl.textContent = `${y}년 ${Number(m)}월 ${Number(d)}일 휴가자`;
       }
 
       const selectedVacs = vacations.filter(v => v.date === selectedDateStr);
@@ -2865,6 +2922,7 @@
       handleCustomizeSubmit,
       resetSiteConfig,
       updateRequestStatus,
+      requestDeleteAccess,
       switchTab,
       openVacationModal,
       closeVacationModal,
@@ -2955,3 +3013,4 @@
   </script>
 </body>
 </html>
+```
