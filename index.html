@@ -725,75 +725,63 @@
       </section>
 
       <!-- =========================================================
-           8. 동탄역 SRT · GTX-A 시간표 섹션 (SRT & GTX-A TIMETABLE)
+           8. 삼성 HR 뉴스 섹션 (SAMSUNG HR NEWS - NAVER NEWS)
            ========================================================= -->
-      <section id="section-srt" class="content-section hidden animate-fade-in">
+      <section id="section-hrnews" class="content-section hidden animate-fade-in">
         <div class="rounded-3xl bg-white p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
-          <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
-              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600 text-base">
-                🚄
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+                </svg>
               </div>
               <div class="min-w-0">
-                <h2 class="text-base sm:text-lg font-bold text-navy-900 leading-tight">동탄역 SRT · GTX-A</h2>
-                <p id="srt-current-time" class="text-[11px] font-medium text-slate-400">현재 시각 기준 다음 열차 안내</p>
+                <h2 class="text-base sm:text-lg font-bold text-navy-900 leading-tight">삼성 HR 뉴스</h2>
+                <p id="hrnews-sync-status" class="text-[11px] font-medium text-slate-400">네이버 뉴스 관련도순</p>
               </div>
             </div>
-            <button type="button" onclick="renderSrtRoute()"
-              class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-2 text-xs font-bold text-slate-700 transition-colors">
-              새로고침
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <select aria-label="뉴스 기간 선택" onchange="switchHrNewsPeriod(this.value)"
+                class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-700 focus:border-indigo-500 focus:outline-none">
+                <option value="1d">최근 1일</option>
+                <option value="3d">최근 3일</option>
+              </select>
+              <button type="button" onclick="fetchHrNews(true)"
+                class="whitespace-nowrap inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-700 transition-colors">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                새로고침
+              </button>
+            </div>
           </div>
 
-          <!-- 노선 선택 탭 -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-            <button type="button" data-srt-route="suseo_up" onclick="switchSrtRoute('suseo_up')"
-              class="srt-route-btn whitespace-nowrap rounded-xl py-2 px-2 text-xs font-bold bg-rose-600 text-white shadow-sm transition-all">
-              동탄 → 수서
-            </button>
-            <button type="button" data-srt-route="suseo_down" onclick="switchSrtRoute('suseo_down')"
-              class="srt-route-btn whitespace-nowrap rounded-xl py-2 px-2 text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
-              수서 → 동탄
-            </button>
-            <button type="button" data-srt-route="gtx_up" onclick="switchSrtRoute('gtx_up')"
-              class="srt-route-btn whitespace-nowrap rounded-xl py-2 px-2 text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
-              GTX-A 수서행
-            </button>
-            <button type="button" data-srt-route="asan_down" onclick="switchSrtRoute('asan_down')"
-              class="srt-route-btn whitespace-nowrap rounded-xl py-2 px-2 text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
-              동탄 → 천안아산
-            </button>
+          <!-- 카테고리 필터 -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" data-hr-filter="group" onclick="switchHrNewsFilter('group')"
+              class="hr-filter-btn whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-bold bg-navy-900 text-white shadow-sm transition-all">그룹</button>
+            <button type="button" data-hr-filter="hr" onclick="switchHrNewsFilter('hr')"
+              class="hr-filter-btn whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">HR, 인사</button>
+            <button type="button" data-hr-filter="edu" onclick="switchHrNewsFilter('edu')"
+              class="hr-filter-btn whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">교육</button>
+            <button type="button" data-hr-filter="culture" onclick="switchHrNewsFilter('culture')"
+              class="hr-filter-btn whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">조직문화</button>
+            <button type="button" data-hr-filter="labor" onclick="switchHrNewsFilter('labor')"
+              class="hr-filter-btn whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">노사</button>
+            <button type="button" data-hr-filter="display" onclick="switchHrNewsFilter('display')"
+              class="hr-filter-btn whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">디스플레이</button>
           </div>
 
-          <!-- 다음 출발 열차 하이라이트 -->
-          <div id="srt-next-card" class="rounded-2xl border border-rose-200/80 bg-gradient-to-br from-rose-50/90 to-white p-4">
+          <div id="hrnews-list" class="space-y-3">
             <!-- JS로 렌더링됩니다 -->
           </div>
 
-          <!-- 전체 시간표 리스트 -->
-          <div>
-            <div class="flex items-center justify-between mb-2 px-1">
-              <span id="srt-route-badge" class="text-xs font-extrabold text-navy-900">주요 시간표</span>
-              <span class="text-[10px] font-medium text-slate-400">참고용 · 실시간 변동 시 예매처 확인</span>
-            </div>
-            <div id="srt-timetable-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-72 overflow-y-auto pr-1">
-              <!-- JS로 렌더링됩니다 -->
-            </div>
-          </div>
-
-          <!-- 실시간 예매 & 조회 바로가기 -->
-          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100">
-            <a href="https://etk.srail.kr/" target="_blank" rel="noopener noreferrer"
-              class="flex items-center justify-center gap-1 rounded-xl bg-rose-600 hover:bg-rose-700 py-2.5 px-2 text-xs font-bold text-white shadow-sm transition-colors whitespace-nowrap">
-              SRT 예매 ↗
-            </a>
-            <a href="https://search.naver.com/search.naver?query=%EB%8F%99%ED%83%84%EC%97%AD+SRT+%EC%8B%9C%EA%B0%84%ED%91%9C" target="_blank" rel="noopener noreferrer"
-              class="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 py-2.5 px-2 text-xs font-bold text-slate-700 transition-colors whitespace-nowrap">
-              SRT 실시간 ↗
-            </a>
-            <a href="https://search.naver.com/search.naver?query=%EB%8F%99%ED%83%84%EC%97%AD+GTX-A+%EC%8B%9C%EA%B0%84%ED%91%9C" target="_blank" rel="noopener noreferrer"
-              class="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 py-2.5 px-2 text-xs font-bold text-slate-700 transition-colors whitespace-nowrap">
-              GTX-A 조회 ↗
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px]">
+            <span id="hrnews-updated-at" class="font-medium text-slate-400">네이버 뉴스 관련도순 검색 연결</span>
+            <a id="hrnews-more-link" href="https://search.naver.com/search.naver?where=news&query=%EC%82%BC%EC%84%B1&sort=0&pd=4" target="_blank" rel="noopener noreferrer"
+              class="font-bold text-emerald-600 hover:text-emerald-700 whitespace-nowrap">
+              네이버 뉴스에서 더 보기 ↗
             </a>
           </div>
         </div>
@@ -1275,6 +1263,465 @@
     let toastTimer = null;
     let pendingDeleteReqId = null;
     let pendingDeleteTimer = null;
+
+    // ---------------------------------------------------------
+    // 1. 공통 유틸리티 함수
+    // ---------------------------------------------------------
+    function formatDateYMD(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getCurrentClientId() {
+      if (currentUser && currentUser.uid) return currentUser.uid;
+      let localId = localStorage.getItem('people_hub_client_id');
+      if (!localId) {
+        localId = 'local-' + Math.random().toString(36).slice(2, 11);
+        localStorage.setItem('people_hub_client_id', localId);
+      }
+      return localId;
+    }
+
+    // ---------------------------------------------------------
+    // 1-1. 입장 승인 게이트 렌더링 & 신청/초기화
+    // ---------------------------------------------------------
+    function renderAccessGate() {
+      const gateEl = document.getElementById('access-gate');
+      const appShell = document.getElementById('app-shell');
+      const formCard = document.getElementById('gate-form-card');
+      const pendingCard = document.getElementById('gate-pending-card');
+      const rejectedCard = document.getElementById('gate-rejected-card');
+      const pendingNameEl = document.getElementById('pending-user-name');
+
+      const pendingCount = accessRequests.filter(r => r.status === 'pending').length;
+      const gateBadge = document.getElementById('gate-pending-badge');
+      const headerBadge = document.getElementById('header-pending-badge');
+      if (gateBadge) {
+        gateBadge.textContent = String(pendingCount);
+        gateBadge.classList.toggle('hidden', pendingCount === 0);
+      }
+      if (headerBadge) {
+        headerBadge.textContent = String(pendingCount);
+      }
+
+      const customizeBtn = document.getElementById('header-customize-btn');
+      const adminBtn = document.getElementById('header-admin-btn');
+      const adminLoginBtn = document.getElementById('header-admin-login-btn');
+      const logoutBtn = document.getElementById('header-logout-btn');
+
+      const clientId = getCurrentClientId();
+      const myReq = accessRequests.find(r => r.uid === clientId || r.id === clientId);
+      const hasAccess = isAdmin || (myReq && myReq.status === 'approved');
+
+      if (hasAccess) {
+        gateEl?.classList.add('hidden');
+        appShell?.classList.remove('hidden');
+        customizeBtn?.classList.toggle('hidden', !isAdmin);
+        adminBtn?.classList.toggle('hidden', !isAdmin);
+        logoutBtn?.classList.toggle('hidden', !isAdmin);
+        adminLoginBtn?.classList.toggle('hidden', isAdmin);
+        renderAdminSuggestions();
+      } else {
+        gateEl?.classList.remove('hidden');
+        appShell?.classList.add('hidden');
+        if (myReq && myReq.status === 'pending') {
+          formCard?.classList.add('hidden');
+          pendingCard?.classList.remove('hidden');
+          rejectedCard?.classList.add('hidden');
+          if (pendingNameEl) pendingNameEl.textContent = myReq.name || '-';
+        } else if (myReq && myReq.status === 'rejected') {
+          formCard?.classList.add('hidden');
+          pendingCard?.classList.add('hidden');
+          rejectedCard?.classList.remove('hidden');
+        } else {
+          formCard?.classList.remove('hidden');
+          pendingCard?.classList.add('hidden');
+          rejectedCard?.classList.add('hidden');
+        }
+      }
+    }
+
+    async function handleAccessRequestSubmit(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('req-name');
+      const name = nameInput ? nameInput.value.trim() : '';
+      if (!name) return;
+
+      const clientId = getCurrentClientId();
+      const now = new Date();
+      const requestedAt = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const payload = {
+        uid: clientId,
+        name,
+        status: 'pending',
+        requestedAt,
+        requestedAtMs: Date.now()
+      };
+
+      if (useFirebase && db && currentUser) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', clientId), payload);
+        } catch (err) {
+          console.error('Access request submit error:', err);
+          showToast('입장 신청 중 오류가 발생했습니다.');
+          return;
+        }
+      } else {
+        const idx = accessRequests.findIndex(r => r.uid === clientId || r.id === clientId);
+        if (idx >= 0) accessRequests[idx] = { id: clientId, ...payload };
+        else accessRequests.unshift({ id: clientId, ...payload });
+        renderAccessGate();
+        renderAdminPanel();
+      }
+      if (nameInput) nameInput.value = '';
+      showToast('입장 승인 요청이 전송되었습니다!');
+    }
+
+    async function resetMyRequest() {
+      const clientId = getCurrentClientId();
+      if (useFirebase && db && currentUser) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', clientId));
+        } catch (err) {
+          console.error('Reset access request error:', err);
+        }
+      } else {
+        accessRequests = accessRequests.filter(r => r.uid !== clientId && r.id !== clientId);
+        renderAccessGate();
+        renderAdminPanel();
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 1-2. 관리자 로그인 & 승인 관리 패널
+    // ---------------------------------------------------------
+    function openAdminLoginModal() {
+      const modal = document.getElementById('admin-login-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      const pinInput = document.getElementById('admin-pin-input');
+      if (pinInput) {
+        pinInput.value = '';
+        setTimeout(() => pinInput.focus(), 50);
+      }
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById('admin-login-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeAdminLoginBackdrop(event) {
+      if (event.target.id === 'admin-login-modal') closeAdminLoginModal();
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const pinInput = document.getElementById('admin-pin-input');
+      const pin = pinInput ? pinInput.value.trim() : '';
+      if (pin !== ADMIN_PIN) {
+        showToast('관리자 비밀번호가 올바르지 않습니다.');
+        if (pinInput) {
+          pinInput.value = '';
+          pinInput.focus();
+        }
+        return;
+      }
+      isAdmin = true;
+      localStorage.setItem('people_hub_admin', '1');
+      closeAdminLoginModal();
+      renderAccessGate();
+      renderAdminPanel();
+      renderAdminSuggestions();
+      showToast('관리자 모드로 로그인했습니다!');
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      localStorage.removeItem('people_hub_admin');
+      closeAdminPanelModal();
+      closeCustomizeModal();
+      renderAccessGate();
+      renderAdminSuggestions();
+      showToast('관리자 모드에서 로그아웃했습니다.');
+    }
+
+    function openAdminPanelModal() {
+      if (!isAdmin) {
+        openAdminLoginModal();
+        return;
+      }
+      renderAdminPanel();
+      const modal = document.getElementById('admin-panel-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAdminPanelModal() {
+      const modal = document.getElementById('admin-panel-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeAdminPanelBackdrop(event) {
+      if (event.target.id === 'admin-panel-modal') closeAdminPanelModal();
+    }
+
+    function renderAdminPanel() {
+      const listEl = document.getElementById('admin-requests-list');
+      const pendingEl = document.getElementById('admin-count-pending');
+      const approvedEl = document.getElementById('admin-count-approved');
+      const rejectedEl = document.getElementById('admin-count-rejected');
+
+      const pendingCount = accessRequests.filter(r => r.status === 'pending').length;
+      const approvedCount = accessRequests.filter(r => r.status === 'approved').length;
+      const rejectedCount = accessRequests.filter(r => r.status === 'rejected').length;
+
+      if (pendingEl) pendingEl.textContent = String(pendingCount);
+      if (approvedEl) approvedEl.textContent = String(approvedCount);
+      if (rejectedEl) rejectedEl.textContent = String(rejectedCount);
+      if (!listEl) return;
+
+      if (accessRequests.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-8">접수된 입장 승인 요청이 없습니다.</p>';
+        return;
+      }
+
+      const orderMap = { pending: 0, approved: 1, rejected: 2 };
+      const sorted = [...accessRequests].sort((a, b) => {
+        const oa = orderMap[a.status] ?? 3;
+        const ob = orderMap[b.status] ?? 3;
+        if (oa !== ob) return oa - ob;
+        return (b.requestedAtMs || 0) - (a.requestedAtMs || 0);
+      });
+
+      listEl.innerHTML = sorted.map(req => {
+        const statusBadge = req.status === 'approved'
+          ? '<span class="rounded-full bg-emerald-100 text-emerald-700 px-2 py-0.5 text-[10px] font-extrabold">승인됨</span>'
+          : req.status === 'rejected'
+            ? '<span class="rounded-full bg-rose-100 text-rose-700 px-2 py-0.5 text-[10px] font-extrabold">보류됨</span>'
+            : '<span class="rounded-full bg-amber-100 text-amber-700 px-2 py-0.5 text-[10px] font-extrabold">대기중</span>';
+        const isConfirmingDelete = pendingDeleteReqId === req.id;
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                ${statusBadge}
+                <span class="text-xs sm:text-sm font-extrabold text-navy-900 truncate">${escapeHtml(req.name || '-')}</span>
+              </div>
+              <p class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(req.requestedAt || '')}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${req.status !== 'approved' ? `
+                <button type="button" onclick="updateRequestStatus('${req.id}', 'approved')"
+                  class="whitespace-nowrap rounded-xl bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors">
+                  승인
+                </button>
+              ` : ''}
+              ${req.status !== 'rejected' ? `
+                <button type="button" onclick="updateRequestStatus('${req.id}', 'rejected')"
+                  class="whitespace-nowrap rounded-xl border border-slate-200 bg-white hover:bg-amber-50 hover:text-amber-700 px-2.5 py-1.5 text-[11px] font-bold text-slate-600 transition-colors">
+                  보류
+                </button>
+              ` : ''}
+              <button type="button" onclick="requestDeleteAccess('${req.id}')"
+                class="whitespace-nowrap rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition-colors ${
+                  isConfirmingDelete
+                    ? 'bg-rose-600 hover:bg-rose-700 text-white'
+                    : 'border border-rose-200 bg-white hover:bg-rose-50 text-rose-600'
+                }">
+                ${isConfirmingDelete ? '정말 삭제?' : '삭제'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function updateRequestStatus(reqId, status) {
+      if (useFirebase && db && currentUser) {
+        try {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', reqId), { status });
+        } catch (err) {
+          console.error('Update request status error:', err);
+          showToast('상태 변경 중 오류가 발생했습니다.');
+          return;
+        }
+      } else {
+        const target = accessRequests.find(r => r.id === reqId);
+        if (target) target.status = status;
+        renderAccessGate();
+        renderAdminPanel();
+      }
+      showToast(status === 'approved' ? '입장을 승인했습니다!' : '입장을 보류 처리했습니다.');
+    }
+
+    async function requestDeleteAccess(reqId) {
+      if (pendingDeleteReqId !== reqId) {
+        pendingDeleteReqId = reqId;
+        if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
+        pendingDeleteTimer = setTimeout(() => {
+          pendingDeleteReqId = null;
+          renderAdminPanel();
+        }, 3500);
+        renderAdminPanel();
+        return;
+      }
+
+      pendingDeleteReqId = null;
+      if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
+
+      if (useFirebase && db && currentUser) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', reqId));
+        } catch (err) {
+          console.error('Delete access request error:', err);
+          showToast('삭제 중 오류가 발생했습니다.');
+          return;
+        }
+      } else {
+        accessRequests = accessRequests.filter(r => r.id !== reqId);
+        renderAccessGate();
+        renderAdminPanel();
+      }
+      showToast('해당 인원을 목록에서 완전히 삭제했습니다.');
+    }
+
+    // ---------------------------------------------------------
+    // 1-3. 사이트 커스터마이즈 (상단 헤더 & 메뉴 탭 실시간 편집)
+    // ---------------------------------------------------------
+    function applySiteConfig() {
+      const cfg = siteConfig || DEFAULT_SITE_CONFIG;
+      const badgeEl = document.getElementById('hero-badge-text');
+      const title1El = document.getElementById('hero-title-1');
+      const title2El = document.getElementById('hero-title-2');
+      const subtitleEl = document.getElementById('hero-subtitle');
+
+      if (badgeEl) badgeEl.textContent = cfg.badge || DEFAULT_SITE_CONFIG.badge;
+      if (title1El) title1El.textContent = cfg.title1 || DEFAULT_SITE_CONFIG.title1;
+      if (title2El) title2El.textContent = cfg.title2 || DEFAULT_SITE_CONFIG.title2;
+      if (subtitleEl) subtitleEl.textContent = cfg.subtitle || DEFAULT_SITE_CONFIG.subtitle;
+
+      const tabs = { ...DEFAULT_SITE_CONFIG.tabs, ...(cfg.tabs || {}) };
+      Object.entries(tabs).forEach(([tabKey, label]) => {
+        const btn = document.querySelector(`.tab-btn[data-tab="${tabKey}"]`);
+        if (btn && label) btn.textContent = label;
+      });
+    }
+
+    function openCustomizeModal() {
+      if (!isAdmin) {
+        openAdminLoginModal();
+        return;
+      }
+      const cfg = siteConfig || DEFAULT_SITE_CONFIG;
+      const tabs = { ...DEFAULT_SITE_CONFIG.tabs, ...(cfg.tabs || {}) };
+
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val || '';
+      };
+      setVal('cust-badge', cfg.badge || DEFAULT_SITE_CONFIG.badge);
+      setVal('cust-title1', cfg.title1 || DEFAULT_SITE_CONFIG.title1);
+      setVal('cust-title2', cfg.title2 || DEFAULT_SITE_CONFIG.title2);
+      setVal('cust-subtitle', cfg.subtitle || DEFAULT_SITE_CONFIG.subtitle);
+      setVal('cust-tab-notices', tabs.notices);
+      setVal('cust-tab-leaders', tabs.leaders);
+      setVal('cust-tab-calendar', tabs.calendar);
+      setVal('cust-tab-coffee', tabs.coffee);
+      setVal('cust-tab-hrnews', tabs.hrnews);
+      setVal('cust-tab-poll', tabs.poll);
+      setVal('cust-tab-suggest', tabs.suggest);
+
+      const modal = document.getElementById('customize-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCustomizeModal() {
+      const modal = document.getElementById('customize-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeCustomizeModalOnBackdrop(event) {
+      if (event.target.id === 'customize-modal') closeCustomizeModal();
+    }
+
+    async function handleCustomizeSubmit(event) {
+      event.preventDefault();
+      const getVal = (id, fallback) => document.getElementById(id)?.value.trim() || fallback;
+      const nextConfig = {
+        badge: getVal('cust-badge', DEFAULT_SITE_CONFIG.badge),
+        title1: getVal('cust-title1', DEFAULT_SITE_CONFIG.title1),
+        title2: getVal('cust-title2', DEFAULT_SITE_CONFIG.title2),
+        subtitle: getVal('cust-subtitle', DEFAULT_SITE_CONFIG.subtitle),
+        tabs: {
+          notices: getVal('cust-tab-notices', DEFAULT_SITE_CONFIG.tabs.notices),
+          leaders: getVal('cust-tab-leaders', DEFAULT_SITE_CONFIG.tabs.leaders),
+          calendar: getVal('cust-tab-calendar', DEFAULT_SITE_CONFIG.tabs.calendar),
+          coffee: getVal('cust-tab-coffee', DEFAULT_SITE_CONFIG.tabs.coffee),
+          hrnews: getVal('cust-tab-hrnews', DEFAULT_SITE_CONFIG.tabs.hrnews),
+          poll: getVal('cust-tab-poll', DEFAULT_SITE_CONFIG.tabs.poll),
+          suggest: getVal('cust-tab-suggest', DEFAULT_SITE_CONFIG.tabs.suggest)
+        }
+      };
+
+      siteConfig = nextConfig;
+      applySiteConfig();
+
+      if (useFirebase && db && currentUser) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'main'), nextConfig);
+        } catch (err) {
+          console.error('Save site config error:', err);
+          showToast('설정 저장 중 오류가 발생했습니다.');
+          return;
+        }
+      }
+      closeCustomizeModal();
+      showToast('사이트 설정이 저장되었습니다!');
+    }
+
+    async function resetSiteConfig() {
+      siteConfig = JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG));
+      applySiteConfig();
+      if (useFirebase && db && currentUser) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'main'), siteConfig);
+        } catch (err) {
+          console.error('Reset site config error:', err);
+        }
+      }
+      closeCustomizeModal();
+      showToast('기본값으로 복원되었습니다!');
+    }
 
     // ---------------------------------------------------------
     // 1-4. 동탄역 KTX · GTX-A 실시간 상태 표시
@@ -2793,6 +3240,7 @@
       renderCoffeeBoard();
       renderSrtRoute();
       renderAccessGate();
+      renderAdminSuggestions();
       initFirebase();
     }
 
