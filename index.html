@@ -247,7 +247,7 @@
         </button>
         <button type="button" data-tab="calendar" onclick="switchTab('calendar')"
           class="tab-btn col-span-3 sm:col-span-1 whitespace-nowrap rounded-xl px-1.5 py-2.5 text-xs sm:text-[13px] font-bold transition-all bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm">
-          휴가 캘린더
+          근태 캘린더
         </button>
         <button type="button" data-tab="coffee" onclick="switchTab('coffee')"
           class="tab-btn col-span-3 sm:col-span-1 whitespace-nowrap rounded-xl px-1.5 py-2.5 text-xs sm:text-[13px] font-semibold text-slate-600 hover:bg-slate-100 transition-all">
@@ -272,11 +272,11 @@
     <main class="space-y-6">
 
       <!-- =========================================================
-           3. 휴가 공유 캘린더 (VACATION SHARING CALENDAR)
+           3. 근태 공유 캘린더 (ATTENDANCE SHARING CALENDAR)
            ========================================================= -->
       <section id="section-calendar" class="content-section animate-fade-in">
         <div class="rounded-3xl bg-white p-5 sm:p-6 shadow-sm border border-slate-200/80">
-          <!-- 섹션 헤더 & 휴가 등록 버튼 -->
+          <!-- 섹션 헤더 & 근태 등록 버튼 -->
           <div class="flex items-center justify-between gap-3 mb-4">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
@@ -285,7 +285,7 @@
                 </svg>
               </div>
               <div class="min-w-0">
-                <h2 class="text-base sm:text-lg font-bold text-navy-900 leading-tight">휴가 공유 캘린더</h2>
+                <h2 class="text-base sm:text-lg font-bold text-navy-900 leading-tight">근태 캘린더</h2>
                 <p id="sync-status" class="text-[11px] font-medium text-slate-400">실시간 공유 연동중...</p>
               </div>
             </div>
@@ -294,7 +294,7 @@
               <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
               </svg>
-              휴가 등록
+              근태 등록
             </button>
           </div>
 
@@ -543,42 +543,6 @@
             </div>
             <span id="coffee-total-badge" class="shrink-0 whitespace-nowrap rounded-full bg-amber-100 text-amber-800 px-3 py-1 text-xs font-extrabold">총 0잔</span>
           </div>
-              <div>
-                <h2 class="text-lg font-bold text-navy-900 leading-tight">홈 / 공지사항</h2>
-                <p class="text-[11px] font-medium text-slate-400">우리 팀의 주요 공지와 일정을 한눈에 확인하세요</p>
-              </div>
-            </div>
-            <button type="button" onclick="openNoticeCreateModal()"
-              class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 active:scale-[0.98] px-3.5 py-2 text-xs font-bold text-white shadow-sm shadow-indigo-600/20 transition-all">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
-              </svg>
-              공지 작성
-            </button>
-          </div>
-          <div id="notices-list" class="space-y-3">
-            <!-- JS로 렌더링됩니다 -->
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           5. 커피 메뉴 취합 섹션 (COFFEE ORDER BOARD)
-           ========================================================= -->
-      <section id="section-coffee" class="content-section hidden animate-fade-in">
-        <div class="rounded-3xl bg-white p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-600 text-base">
-                ☕
-              </div>
-              <div>
-                <h2 class="text-lg font-bold text-navy-900 leading-tight">커피 메뉴 취합</h2>
-                <p class="text-[11px] font-medium text-slate-400">이름 입력 후 메뉴를 클릭하면 실시간으로 집계됩니다</p>
-              </div>
-            </div>
-            <span id="coffee-total-badge" class="rounded-full bg-amber-100 text-amber-800 px-3 py-1 text-xs font-extrabold">총 0잔</span>
-          </div>
 
           <div class="flex flex-col sm:flex-row sm:items-center gap-2 rounded-2xl bg-slate-50 border border-slate-200/70 p-3">
             <label for="coffee-user-name" class="text-xs font-bold text-slate-600 shrink-0">주문자 이름</label>
@@ -786,12 +750,12 @@
   </div>
 
   <!-- =========================================================
-       휴가 등록 모달 (VACATION MODAL)
+       근태 등록 모달 (VACATION MODAL)
        ========================================================= -->
   <div id="vacation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" onclick="closeVacationModalOnBackdrop(event)">
     <div class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl animate-fade-in" role="dialog" aria-modal="true">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-extrabold text-navy-900">휴가 등록</h3>
+        <h3 class="text-lg font-extrabold text-navy-900">근태 등록</h3>
         <button type="button" onclick="closeVacationModal()" class="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors">✕</button>
       </div>
       <form id="vacation-form" onsubmit="handleVacationSubmit(event)" class="space-y-3">
@@ -821,7 +785,7 @@
           <span id="vac-range-preview" class="text-[11px] font-extrabold text-indigo-600">총 1일</span>
         </div>
         <div>
-          <label for="vac-type" class="block text-xs font-bold text-slate-600 mb-1">휴가 유형</label>
+          <label for="vac-type" class="block text-xs font-bold text-slate-600 mb-1">근태 유형</label>
           <select id="vac-type"
             class="w-full rounded-2xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-bold text-navy-900 focus:border-indigo-500 focus:bg-white focus:outline-none">
             <option value="연차">연차</option>
@@ -1016,7 +980,7 @@
           <div class="grid grid-cols-2 gap-2">
             <input id="cust-tab-notices" type="text" placeholder="홈/공지" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium">
             <input id="cust-tab-leaders" type="text" placeholder="리더스 톡" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium">
-            <input id="cust-tab-calendar" type="text" placeholder="휴가 캘린더" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium">
+            <input id="cust-tab-calendar" type="text" placeholder="근태 캘린더" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium">
             <input id="cust-tab-coffee" type="text" placeholder="☕ 커피" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium">
             <input id="cust-tab-hrnews" type="text" placeholder="HR 뉴스" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium">
             <input id="cust-tab-poll" type="text" placeholder="투표" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium">
@@ -1106,7 +1070,7 @@
       tabs: {
         notices: '홈/공지',
         leaders: '리더스 톡',
-        calendar: '휴가 캘린더',
+        calendar: '근태 캘린더',
         coffee: '☕ 커피',
         hrnews: 'HR 뉴스',
         poll: '투표',
@@ -2111,7 +2075,7 @@
       if (dateLabelEl) {
         const [y, m, d] = selectedDateStr.split('-');
         const selHoliday = KR_HOLIDAYS[selectedDateStr];
-        dateLabelEl.textContent = `${y}년 ${Number(m)}월 ${Number(d)}일${selHoliday ? ` (${selHoliday})` : ''} 휴가자`;
+        dateLabelEl.textContent = `${y}년 ${Number(m)}월 ${Number(d)}일${selHoliday ? ` (${selHoliday})` : ''} 부재자`;
       }
 
       const selectedVacs = vacations.filter(v => v.date === selectedDateStr);
@@ -2119,7 +2083,7 @@
       if (!dateListEl) return;
 
       if (selectedVacs.length === 0) {
-        dateListEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">등록된 휴가가 없습니다.</p>';
+        dateListEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">등록된 부재자가 없습니다.</p>';
         return;
       }
 
@@ -2297,8 +2261,8 @@
       closeVacationModal();
       showToast(
         targetDates.length > 1
-          ? `${name}님 휴가(총 ${targetDates.length}일)가 등록되었습니다!`
-          : `${name}님 휴가가 등록되었습니다!`
+          ? `${name}님 근태(총 ${targetDates.length}일)가 등록되었습니다!`
+          : `${name}님 근태가 등록되었습니다!`
       );
     }
 
@@ -2307,7 +2271,7 @@
         try {
           const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'vacations', vacId);
           await deleteDoc(docRef);
-          showToast('휴가 일정이 삭제되었습니다.');
+          showToast('근태 일정이 삭제되었습니다.');
         } catch (err) {
           console.error('Delete vacation error:', err);
           showToast('삭제 중 오류가 발생했습니다.');
@@ -2315,7 +2279,7 @@
       } else {
         vacations = vacations.filter(v => v.id !== vacId);
         renderCalendar();
-        showToast('휴가 일정이 삭제되었습니다.');
+        showToast('근태 일정이 삭제되었습니다.');
       }
     }
 
