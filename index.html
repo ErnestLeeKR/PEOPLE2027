@@ -227,8 +227,8 @@
       <button id="quick-srt-btn" type="button" onclick="switchTab('srt')"
         class="flex flex-col items-center justify-center gap-1 rounded-2xl bg-rose-50 hover:bg-rose-100/90 border border-rose-200/80 py-3 px-2 text-center shadow-sm transition-all active:scale-[0.98]">
         <span class="text-lg leading-none">🚄</span>
-        <span class="text-xs font-extrabold text-rose-900">동탄역 SRT</span>
-        <span class="text-[10px] font-semibold text-rose-600">시간표 보기</span>
+        <span class="text-xs font-extrabold text-rose-900">동탄역 KTX</span>
+        <span class="text-[10px] font-semibold text-rose-600">실시간 시간표</span>
       </button>
     </div>
 
@@ -414,82 +414,119 @@
       </section>
 
       <!-- =========================================================
-           3-2. 삼성 HR 실시간 뉴스 (SAMSUNG HR NEWS FEED)
+           8. 동탄역 KTX · GTX-A 실시간 시간표 섹션
            ========================================================= -->
-      <section id="section-hrnews" class="content-section hidden animate-fade-in">
-        <div class="rounded-3xl bg-white p-5 sm:p-6 shadow-sm border border-slate-200/80">
-          <!-- 섹션 헤더 & 기간 선택 -->
-          <div class="flex items-center justify-between gap-2 mb-4">
+      <section id="section-srt" class="content-section hidden animate-fade-in">
+        <div class="rounded-3xl bg-white p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+          <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
-              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
-                </svg>
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600 text-base">
+                🚄
               </div>
               <div class="min-w-0">
-                <h2 class="text-base sm:text-lg font-bold text-navy-900 leading-tight">삼성 HR 뉴스</h2>
-                <p id="hrnews-sync-status" class="text-[11px] font-medium text-slate-400 truncate">실시간 뉴스 준비 중...</p>
+                <h2 class="text-base sm:text-lg font-bold text-navy-900 leading-tight">동탄역 KTX · GTX-A</h2>
+                <p id="srt-current-time" class="text-[11px] font-medium text-slate-400">네이버 실시간 시간표 연결</p>
               </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <select id="hrnews-period-select" onchange="switchHrNewsPeriod(this.value)" aria-label="뉴스 기간 선택"
-                class="whitespace-nowrap rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 focus:border-indigo-500 focus:outline-none">
-                <option value="1d" selected>최근 1일</option>
-                <option value="3d">최근 3일</option>
-              </select>
-              <button type="button" onclick="fetchHrNews(true)" title="새로고침"
-                class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 active:scale-[0.98] px-2.5 py-2 text-xs font-bold text-slate-700 transition-all">
-                <svg id="hrnews-refresh-icon" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                </svg>
-                <span class="hidden sm:inline">새로고침</span>
-              </button>
+            <a href="https://www.letskorail.com/" target="_blank" rel="noopener noreferrer"
+              class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.98] px-3.5 py-2 text-xs font-bold text-white shadow-sm shadow-rose-600/20 transition-all">
+              KTX 예매 ↗
+            </a>
+          </div>
+
+          <!-- 주요 KTX 노선 실시간 바로가기 -->
+          <div>
+            <p class="text-[11px] font-extrabold text-slate-500 mb-2 px-1">KTX 실시간 시간표</p>
+            <div class="grid grid-cols-2 gap-2">
+              <a href="https://search.naver.com/search.naver?query=%EB%8F%99%ED%83%84%EC%97%AD+%EC%88%98%EC%84%9C%EC%97%AD+KTX+%EC%8B%9C%EA%B0%84%ED%91%9C"
+                target="_blank" rel="noopener noreferrer"
+                class="flex flex-col justify-between gap-1.5 rounded-2xl border border-rose-200/80 bg-rose-50/50 hover:bg-rose-50 hover:border-rose-300 p-3.5 transition-all active:scale-[0.98]">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-extrabold text-white">KTX 상행</span>
+                  <span class="text-xs font-bold text-rose-500">↗</span>
+                </div>
+                <div>
+                  <p class="text-sm font-extrabold text-navy-900">동탄 → 수서</p>
+                  <p class="text-[11px] font-medium text-slate-500">소요 약 17분</p>
+                </div>
+              </a>
+
+              <a href="https://search.naver.com/search.naver?query=%EC%88%98%EC%84%9C%EC%97%AD+%EB%8F%99%ED%83%84%EC%97%AD+KTX+%EC%8B%9C%EA%B0%84%ED%91%9C"
+                target="_blank" rel="noopener noreferrer"
+                class="flex flex-col justify-between gap-1.5 rounded-2xl border border-slate-200/80 bg-slate-50/60 hover:bg-rose-50/40 hover:border-rose-200 p-3.5 transition-all active:scale-[0.98]">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-slate-700 px-2 py-0.5 text-[10px] font-extrabold text-white">KTX 하행</span>
+                  <span class="text-xs font-bold text-slate-400">↗</span>
+                </div>
+                <div>
+                  <p class="text-sm font-extrabold text-navy-900">수서 → 동탄</p>
+                  <p class="text-[11px] font-medium text-slate-500">소요 약 17분</p>
+                </div>
+              </a>
+
+              <a href="https://search.naver.com/search.naver?query=%EB%8F%99%ED%83%84%EC%97%AD+%EC%B2%9C%EC%95%88%EC%95%84%EC%82%B0%EC%97%AD+KTX+%EC%8B%9C%EA%B0%84%ED%91%9C"
+                target="_blank" rel="noopener noreferrer"
+                class="flex flex-col justify-between gap-1.5 rounded-2xl border border-slate-200/80 bg-slate-50/60 hover:bg-indigo-50/40 hover:border-indigo-200 p-3.5 transition-all active:scale-[0.98]">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-indigo-600 px-2 py-0.5 text-[10px] font-extrabold text-white">아산캠퍼스</span>
+                  <span class="text-xs font-bold text-slate-400">↗</span>
+                </div>
+                <div>
+                  <p class="text-sm font-extrabold text-navy-900">동탄 → 천안아산</p>
+                  <p class="text-[11px] font-medium text-slate-500">소요 약 22분</p>
+                </div>
+              </a>
+
+              <a href="https://search.naver.com/search.naver?query=%EC%B2%9C%EC%95%88%EC%95%84%EC%82%B0%EC%97%AD+%EB%8F%99%ED%83%84%EC%97%AD+KTX+%EC%8B%9C%EA%B0%84%ED%91%9C"
+                target="_blank" rel="noopener noreferrer"
+                class="flex flex-col justify-between gap-1.5 rounded-2xl border border-slate-200/80 bg-slate-50/60 hover:bg-indigo-50/40 hover:border-indigo-200 p-3.5 transition-all active:scale-[0.98]">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-slate-700 px-2 py-0.5 text-[10px] font-extrabold text-white">아산 → 동탄</span>
+                  <span class="text-xs font-bold text-slate-400">↗</span>
+                </div>
+                <div>
+                  <p class="text-sm font-extrabold text-navy-900">천안아산 → 동탄</p>
+                  <p class="text-[11px] font-medium text-slate-500">소요 약 22분</p>
+                </div>
+              </a>
             </div>
           </div>
 
-          <!-- 키워드 필터 탭 -->
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-4">
-            <button type="button" data-hr-filter="group" onclick="switchHrNewsFilter('group')"
-              class="hr-filter-btn whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-bold bg-navy-900 text-white shadow-sm transition-all">
-              그룹
-            </button>
-            <button type="button" data-hr-filter="hr" onclick="switchHrNewsFilter('hr')"
-              class="hr-filter-btn whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
-              HR, 인사
-            </button>
-            <button type="button" data-hr-filter="edu" onclick="switchHrNewsFilter('edu')"
-              class="hr-filter-btn whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
-              교육
-            </button>
-            <button type="button" data-hr-filter="culture" onclick="switchHrNewsFilter('culture')"
-              class="hr-filter-btn whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
-              조직문화
-            </button>
-            <button type="button" data-hr-filter="labor" onclick="switchHrNewsFilter('labor')"
-              class="hr-filter-btn whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
-              노사
-            </button>
-            <button type="button" data-hr-filter="display" onclick="switchHrNewsFilter('display')"
-              class="hr-filter-btn whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
-              디스플레이
-            </button>
+          <!-- GTX-A 실시간 시간표 -->
+          <div>
+            <p class="text-[11px] font-extrabold text-slate-500 mb-2 px-1">GTX-A 실시간 시간표</p>
+            <div class="grid grid-cols-2 gap-2">
+              <a href="https://search.naver.com/search.naver?query=%EB%8F%99%ED%83%84%EC%97%AD+%EC%88%98%EC%84%9C%EC%97%AD+GTX-A+%EC%8B%9C%EA%B0%84%ED%91%9C"
+                target="_blank" rel="noopener noreferrer"
+                class="flex items-center justify-between gap-2 rounded-2xl border border-purple-200/80 bg-purple-50/50 hover:bg-purple-50 hover:border-purple-300 p-3.5 transition-all active:scale-[0.98]">
+                <div>
+                  <p class="text-xs sm:text-sm font-extrabold text-purple-900">동탄 → 수서</p>
+                  <p class="text-[10px] font-semibold text-purple-600">GTX-A 상행</p>
+                </div>
+                <span class="text-xs font-bold text-purple-500">↗</span>
+              </a>
+
+              <a href="https://search.naver.com/search.naver?query=%EC%88%98%EC%84%9C%EC%97%AD+%EB%8F%99%ED%83%84%EC%97%AD+GTX-A+%EC%8B%9C%EA%B0%84%ED%91%9C"
+                target="_blank" rel="noopener noreferrer"
+                class="flex items-center justify-between gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/60 hover:bg-purple-50/40 hover:border-purple-200 p-3.5 transition-all active:scale-[0.98]">
+                <div>
+                  <p class="text-xs sm:text-sm font-extrabold text-navy-900">수서 → 동탄</p>
+                  <p class="text-[10px] font-semibold text-slate-500">GTX-A 하행</p>
+                </div>
+                <span class="text-xs font-bold text-slate-400">↗</span>
+              </a>
+            </div>
           </div>
 
-          <!-- 뉴스 리스트 -->
-          <div id="hrnews-list" class="space-y-3">
-            <!-- JS로 렌더링됩니다 -->
-          </div>
-
-          <!-- 하단 네이버 뉴스 바로가기 -->
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-            <span id="hrnews-updated-at">네이버 뉴스 관련도순 검색 연결</span>
-            <a id="hrnews-more-link" href="https://search.naver.com/search.naver?where=news&query=%EC%82%BC%EC%84%B1&sort=0&pd=4"
-              target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 font-bold text-emerald-600 hover:text-emerald-700">
-              네이버 뉴스에서 더 보기
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-              </svg>
+          <!-- 하단 전체 시간표 바로가기 -->
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+            <a href="https://search.naver.com/search.naver?query=%EB%8F%99%ED%83%84%EC%97%AD+KTX+%EC%8B%9C%EA%B0%84%ED%91%9C" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 py-2.5 px-2 text-xs font-bold text-slate-700 transition-colors whitespace-nowrap">
+              동탄역 전체 KTX ↗
+            </a>
+            <a href="https://search.naver.com/search.naver?query=%EB%8F%99%ED%83%84%EC%97%AD+GTX-A+%EC%8B%9C%EA%B0%84%ED%91%9C" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 py-2.5 px-2 text-xs font-bold text-slate-700 transition-colors whitespace-nowrap">
+              동탄역 전체 GTX-A ↗
             </a>
           </div>
         </div>
@@ -1203,110 +1240,6 @@
       '3d': { label: '최근 3일', days: 3 }
     };
 
-    const SRT_SCHEDULES = {
-      suseo_up: {
-        label: '동탄 → 수서 (SRT 상행)',
-        badge: '소요 약 17분',
-        trains: [
-          { no: 'SRT 302', dep: '06:24', arr: '06:41', note: '출근' },
-          { no: 'SRT 652', dep: '06:55', arr: '07:12', note: '출근' },
-          { no: 'SRT 306', dep: '07:25', arr: '07:42', note: '출근' },
-          { no: 'SRT 308', dep: '07:55', arr: '08:12', note: '출근' },
-          { no: 'SRT 310', dep: '08:25', arr: '08:42', note: '출근' },
-          { no: 'SRT 314', dep: '09:15', arr: '09:32', note: '' },
-          { no: 'SRT 318', dep: '10:15', arr: '10:32', note: '' },
-          { no: 'SRT 322', dep: '11:15', arr: '11:32', note: '' },
-          { no: 'SRT 326', dep: '12:15', arr: '12:32', note: '' },
-          { no: 'SRT 330', dep: '13:15', arr: '13:32', note: '' },
-          { no: 'SRT 334', dep: '14:15', arr: '14:32', note: '' },
-          { no: 'SRT 338', dep: '15:15', arr: '15:32', note: '' },
-          { no: 'SRT 342', dep: '16:15', arr: '16:32', note: '' },
-          { no: 'SRT 346', dep: '17:15', arr: '17:32', note: '퇴근' },
-          { no: 'SRT 348', dep: '17:45', arr: '18:02', note: '퇴근' },
-          { no: 'SRT 352', dep: '18:15', arr: '18:32', note: '퇴근' },
-          { no: 'SRT 354', dep: '18:45', arr: '19:02', note: '퇴근' },
-          { no: 'SRT 358', dep: '19:25', arr: '19:42', note: '퇴근' },
-          { no: 'SRT 362', dep: '20:25', arr: '20:42', note: '' },
-          { no: 'SRT 366', dep: '21:25', arr: '21:42', note: '' },
-          { no: 'SRT 370', dep: '22:35', arr: '22:52', note: '막차권' }
-        ]
-      },
-      suseo_down: {
-        label: '수서 → 동탄 (SRT 하행)',
-        badge: '소요 약 17분',
-        trains: [
-          { no: 'SRT 301', dep: '05:30', arr: '05:47', note: '첫차' },
-          { no: 'SRT 305', dep: '06:30', arr: '06:47', note: '출근' },
-          { no: 'SRT 309', dep: '07:00', arr: '07:17', note: '출근' },
-          { no: 'SRT 311', dep: '07:30', arr: '07:47', note: '출근' },
-          { no: 'SRT 315', dep: '08:00', arr: '08:17', note: '출근' },
-          { no: 'SRT 319', dep: '08:30', arr: '08:47', note: '출근' },
-          { no: 'SRT 323', dep: '09:30', arr: '09:47', note: '' },
-          { no: 'SRT 327', dep: '10:30', arr: '10:47', note: '' },
-          { no: 'SRT 331', dep: '11:30', arr: '11:47', note: '' },
-          { no: 'SRT 335', dep: '12:30', arr: '12:47', note: '' },
-          { no: 'SRT 339', dep: '13:30', arr: '13:47', note: '' },
-          { no: 'SRT 343', dep: '14:30', arr: '14:47', note: '' },
-          { no: 'SRT 347', dep: '15:30', arr: '15:47', note: '' },
-          { no: 'SRT 351', dep: '16:30', arr: '16:47', note: '' },
-          { no: 'SRT 355', dep: '17:30', arr: '17:47', note: '퇴근' },
-          { no: 'SRT 359', dep: '18:00', arr: '18:17', note: '퇴근' },
-          { no: 'SRT 363', dep: '18:30', arr: '18:47', note: '퇴근' },
-          { no: 'SRT 367', dep: '19:30', arr: '19:47', note: '' },
-          { no: 'SRT 371', dep: '20:30', arr: '20:47', note: '' },
-          { no: 'SRT 375', dep: '21:30', arr: '21:47', note: '' },
-          { no: 'SRT 379', dep: '22:40', arr: '22:57', note: '막차권' }
-        ]
-      },
-      gtx_up: {
-        label: '동탄 → 수서 (GTX-A 상행)',
-        badge: '소요 약 20분 · 배차 15~20분',
-        trains: [
-          { no: 'GTX-A', dep: '05:30', arr: '05:50', note: '첫차' },
-          { no: 'GTX-A', dep: '06:00', arr: '06:20', note: '출근' },
-          { no: 'GTX-A', dep: '06:20', arr: '06:40', note: '출근' },
-          { no: 'GTX-A', dep: '06:40', arr: '07:00', note: '출근' },
-          { no: 'GTX-A', dep: '07:00', arr: '07:20', note: '출근' },
-          { no: 'GTX-A', dep: '07:17', arr: '07:37', note: '출근' },
-          { no: 'GTX-A', dep: '07:34', arr: '07:54', note: '출근' },
-          { no: 'GTX-A', dep: '07:51', arr: '08:11', note: '출근' },
-          { no: 'GTX-A', dep: '08:08', arr: '08:28', note: '출근' },
-          { no: 'GTX-A', dep: '08:25', arr: '08:45', note: '출근' },
-          { no: 'GTX-A', dep: '09:00', arr: '09:20', note: '' },
-          { no: 'GTX-A', dep: '10:00', arr: '10:20', note: '' },
-          { no: 'GTX-A', dep: '12:00', arr: '12:20', note: '' },
-          { no: 'GTX-A', dep: '15:00', arr: '15:20', note: '' },
-          { no: 'GTX-A', dep: '17:30', arr: '17:50', note: '퇴근' },
-          { no: 'GTX-A', dep: '17:47', arr: '18:07', note: '퇴근' },
-          { no: 'GTX-A', dep: '18:04', arr: '18:24', note: '퇴근' },
-          { no: 'GTX-A', dep: '18:21', arr: '18:41', note: '퇴근' },
-          { no: 'GTX-A', dep: '18:38', arr: '18:58', note: '퇴근' },
-          { no: 'GTX-A', dep: '19:00', arr: '19:20', note: '퇴근' },
-          { no: 'GTX-A', dep: '21:00', arr: '21:20', note: '' },
-          { no: 'GTX-A', dep: '23:30', arr: '23:50', note: '막차권' }
-        ]
-      },
-      asan_down: {
-        label: '동탄 → 천안아산 (SRT 하행)',
-        badge: '소요 약 22분 · 아산캠퍼스',
-        trains: [
-          { no: 'SRT 301', dep: '05:49', arr: '06:11', note: '첫차' },
-          { no: 'SRT 305', dep: '06:49', arr: '07:11', note: '출근' },
-          { no: 'SRT 309', dep: '07:19', arr: '07:41', note: '출근' },
-          { no: 'SRT 311', dep: '07:49', arr: '08:11', note: '출근' },
-          { no: 'SRT 315', dep: '08:19', arr: '08:41', note: '출장' },
-          { no: 'SRT 323', dep: '09:49', arr: '10:11', note: '출장' },
-          { no: 'SRT 327', dep: '10:49', arr: '11:11', note: '' },
-          { no: 'SRT 335', dep: '12:49', arr: '13:11', note: '' },
-          { no: 'SRT 339', dep: '13:49', arr: '14:11', note: '' },
-          { no: 'SRT 347', dep: '15:49', arr: '16:11', note: '' },
-          { no: 'SRT 355', dep: '17:49', arr: '18:11', note: '퇴근' },
-          { no: 'SRT 363', dep: '18:49', arr: '19:11', note: '퇴근' },
-          { no: 'SRT 371', dep: '20:49', arr: '21:11', note: '' }
-        ]
-      }
-    };
-
     const nowInit = new Date();
     let currentYear = nowInit.getFullYear();
     let currentMonth = nowInit.getMonth();
@@ -1344,518 +1277,17 @@
     let pendingDeleteTimer = null;
 
     // ---------------------------------------------------------
-    // 1. 유틸리티 함수
+    // 1-4. 동탄역 KTX · GTX-A 실시간 상태 표시
     // ---------------------------------------------------------
-    function formatDateYMD(d) {
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function getCurrentClientId() {
-      if (currentUser && currentUser.uid) return currentUser.uid;
-      let localId = localStorage.getItem('people_hub_client_id');
-      if (!localId) {
-        localId = 'local-' + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem('people_hub_client_id', localId);
-      }
-      return localId;
-    }
-
-    // ---------------------------------------------------------
-    // 1-2. 입장 승인 게이트 & 관리자 로그인/승인 패널
-    // ---------------------------------------------------------
-    function renderAccessGate() {
-      const gateEl = document.getElementById('access-gate');
-      const shellEl = document.getElementById('app-shell');
-      const formCard = document.getElementById('gate-form-card');
-      const pendingCard = document.getElementById('gate-pending-card');
-      const rejectedCard = document.getElementById('gate-rejected-card');
-      const pendingUserNameEl = document.getElementById('pending-user-name');
-      const headerAdminBtn = document.getElementById('header-admin-btn');
-      const headerCustomizeBtn = document.getElementById('header-customize-btn');
-      const headerAdminLoginBtn = document.getElementById('header-admin-login-btn');
-      const headerLogoutBtn = document.getElementById('header-logout-btn');
-      const gatePendingBadge = document.getElementById('gate-pending-badge');
-      const headerPendingBadge = document.getElementById('header-pending-badge');
-
-      const pendingCount = accessRequests.filter(r => r.status === 'pending').length;
-      if (gatePendingBadge) {
-        gatePendingBadge.textContent = String(pendingCount);
-        gatePendingBadge.classList.toggle('hidden', pendingCount === 0);
-      }
-      if (headerPendingBadge) {
-        headerPendingBadge.textContent = String(pendingCount);
-      }
-
-      if (headerAdminBtn) headerAdminBtn.classList.toggle('hidden', !isAdmin);
-      if (headerCustomizeBtn) headerCustomizeBtn.classList.toggle('hidden', !isAdmin);
-      if (headerAdminLoginBtn) headerAdminLoginBtn.classList.toggle('hidden', isAdmin);
-      if (headerLogoutBtn) headerLogoutBtn.classList.toggle('hidden', !isAdmin);
-
-      renderAdminSuggestions();
-
-      const clientId = getCurrentClientId();
-      const myReq = accessRequests.find(r => r.uid === clientId || r.id === clientId);
-      const isApproved = myReq && myReq.status === 'approved';
-
-      if (isAdmin || isApproved) {
-        gateEl?.classList.add('hidden');
-        shellEl?.classList.remove('hidden');
-        return;
-      }
-
-      gateEl?.classList.remove('hidden');
-      shellEl?.classList.add('hidden');
-
-      if (!myReq) {
-        formCard?.classList.remove('hidden');
-        pendingCard?.classList.add('hidden');
-        rejectedCard?.classList.add('hidden');
-      } else if (myReq.status === 'rejected') {
-        formCard?.classList.add('hidden');
-        pendingCard?.classList.add('hidden');
-        rejectedCard?.classList.remove('hidden');
-      } else {
-        formCard?.classList.add('hidden');
-        pendingCard?.classList.remove('hidden');
-        rejectedCard?.classList.add('hidden');
-        if (pendingUserNameEl) pendingUserNameEl.textContent = myReq.name || '-';
-      }
-    }
-
-    async function handleAccessRequestSubmit(event) {
-      event.preventDefault();
-      const nameInput = document.getElementById('req-name');
-      const name = nameInput ? nameInput.value.trim() : '';
-      if (!name) return;
-
-      const clientId = getCurrentClientId();
-      const payload = { uid: clientId, name, status: 'pending', createdAtMs: Date.now() };
-
-      if (useFirebase && db && currentUser) {
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', clientId), payload);
-        } catch (err) {
-          console.error('Access request error:', err);
-          showToast('요청 중 오류가 발생했습니다.');
-          return;
-        }
-      } else {
-        const idx = accessRequests.findIndex(r => r.uid === clientId || r.id === clientId);
-        if (idx >= 0) accessRequests[idx] = { id: clientId, ...payload };
-        else accessRequests.push({ id: clientId, ...payload });
-        renderAccessGate();
-      }
-      if (nameInput) nameInput.value = '';
-      showToast('관리자에게 입장 승인 요청을 보냈습니다!');
-    }
-
-    async function resetMyRequest() {
-      const clientId = getCurrentClientId();
-      if (useFirebase && db && currentUser) {
-        try {
-          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', clientId));
-        } catch (err) {
-          console.error('Reset request error:', err);
-        }
-      } else {
-        accessRequests = accessRequests.filter(r => r.uid !== clientId && r.id !== clientId);
-        renderAccessGate();
-      }
-    }
-
-    function openAdminLoginModal() {
-      const modal = document.getElementById('admin-login-modal');
-      if (!modal) return;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-      setTimeout(() => document.getElementById('admin-pin-input')?.focus(), 50);
-    }
-
-    function closeAdminLoginModal() {
-      const modal = document.getElementById('admin-login-modal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    function closeAdminLoginBackdrop(event) {
-      if (event.target.id === 'admin-login-modal') closeAdminLoginModal();
-    }
-
-    function handleAdminLogin(event) {
-      event.preventDefault();
-      const pinInput = document.getElementById('admin-pin-input');
-      const pin = pinInput ? pinInput.value.trim() : '';
-      if (pin !== ADMIN_PIN) {
-        showToast('비밀번호가 일치하지 않습니다.');
-        return;
-      }
-      isAdmin = true;
-      localStorage.setItem('people_hub_admin', '1');
-      if (pinInput) pinInput.value = '';
-      closeAdminLoginModal();
-      renderAccessGate();
-      showToast('관리자 모드로 로그인되었습니다!');
-    }
-
-    function logoutAdmin() {
-      isAdmin = false;
-      localStorage.removeItem('people_hub_admin');
-      closeAdminPanelModal();
-      closeCustomizeModal();
-      renderAccessGate();
-      showToast('관리자 모드에서 로그아웃되었습니다.');
-    }
-
-    function openAdminPanelModal() {
-      pendingDeleteReqId = null;
-      if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
-      renderAdminPanel();
-      const modal = document.getElementById('admin-panel-modal');
-      if (!modal) return;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeAdminPanelModal() {
-      pendingDeleteReqId = null;
-      if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
-      const modal = document.getElementById('admin-panel-modal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    function closeAdminPanelBackdrop(event) {
-      if (event.target.id === 'admin-panel-modal') closeAdminPanelModal();
-    }
-
-    function renderAdminPanel() {
-      const listEl = document.getElementById('admin-requests-list');
-      const cPending = document.getElementById('admin-count-pending');
-      const cApproved = document.getElementById('admin-count-approved');
-      const cRejected = document.getElementById('admin-count-rejected');
-
-      const pending = accessRequests.filter(r => r.status === 'pending').length;
-      const approved = accessRequests.filter(r => r.status === 'approved').length;
-      const rejected = accessRequests.filter(r => r.status === 'rejected').length;
-
-      if (cPending) cPending.textContent = String(pending);
-      if (cApproved) cApproved.textContent = String(approved);
-      if (cRejected) cRejected.textContent = String(rejected);
-      if (!listEl) return;
-
-      if (accessRequests.length === 0) {
-        listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">접수된 입장 요청이 없습니다.</p>';
-        return;
-      }
-
-      listEl.innerHTML = accessRequests.map(r => {
-        const badgeCls = r.status === 'approved'
-          ? 'bg-emerald-100 text-emerald-700'
-          : r.status === 'rejected'
-            ? 'bg-rose-100 text-rose-700'
-            : 'bg-amber-100 text-amber-700';
-        const statusLabel = r.status === 'approved' ? '승인' : r.status === 'rejected' ? '보류' : '대기';
-        const isConfirmingDelete = pendingDeleteReqId === r.id;
-        return `
-          <div class="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-extrabold ${badgeCls}">${statusLabel}</span>
-                <span class="text-xs sm:text-sm font-bold text-navy-900 truncate">${escapeHtml(r.name)}</span>
-              </div>
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="updateRequestStatus('${r.id}', 'approved')"
-                class="rounded-xl bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors">
-                승인
-              </button>
-              <button type="button" onclick="updateRequestStatus('${r.id}', 'rejected')"
-                class="rounded-xl bg-amber-500 hover:bg-amber-600 px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors">
-                보류
-              </button>
-              <button type="button" onclick="requestDeleteAccess('${r.id}')"
-                class="rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition-colors ${
-                  isConfirmingDelete
-                    ? 'bg-rose-600 hover:bg-rose-700 text-white'
-                    : 'border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-500'
-                }">
-                ${isConfirmingDelete ? '정말 삭제?' : '삭제'}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function updateRequestStatus(reqId, status) {
-      pendingDeleteReqId = null;
-      if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
-
-      if (useFirebase && db && currentUser) {
-        try {
-          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', reqId), { status });
-        } catch (err) {
-          console.error('Update status error:', err);
-          showToast('상태 변경 중 오류가 발생했습니다.');
-          return;
-        }
-      } else {
-        const target = accessRequests.find(r => r.id === reqId);
-        if (target) target.status = status;
-        renderAdminPanel();
-        renderAccessGate();
-      }
-      showToast(status === 'approved' ? '입장이 승인되었습니다.' : '입장이 보류되었습니다.');
-    }
-
-    async function requestDeleteAccess(reqId) {
-      if (pendingDeleteReqId !== reqId) {
-        pendingDeleteReqId = reqId;
-        if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
-        pendingDeleteTimer = setTimeout(() => {
-          pendingDeleteReqId = null;
-          renderAdminPanel();
-        }, 3500);
-        renderAdminPanel();
-        return;
-      }
-
-      pendingDeleteReqId = null;
-      if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
-      await deleteAccessRequest(reqId);
-    }
-
-    async function deleteAccessRequest(reqId) {
-      if (useFirebase && db && currentUser) {
-        try {
-          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'access_requests', reqId));
-        } catch (err) {
-          console.error('Delete access request error:', err);
-          showToast('삭제 중 오류가 발생했습니다.');
-          return;
-        }
-      } else {
-        accessRequests = accessRequests.filter(r => r.id !== reqId);
-        renderAdminPanel();
-        renderAccessGate();
-      }
-      showToast('해당 인원이 승인 목록에서 삭제되었습니다.');
-    }
-
-    // ---------------------------------------------------------
-    // 1-3. 사이트 커스터마이즈
-    // ---------------------------------------------------------
-    function applySiteConfig() {
-      const cfg = siteConfig || DEFAULT_SITE_CONFIG;
-      const badgeEl = document.getElementById('hero-badge-text');
-      const title1El = document.getElementById('hero-title-1');
-      const title2El = document.getElementById('hero-title-2');
-      const subtitleEl = document.getElementById('hero-subtitle');
-
-      if (badgeEl && cfg.badge) badgeEl.textContent = cfg.badge;
-      if (title1El && cfg.title1) title1El.textContent = cfg.title1;
-      if (title2El && cfg.title2) title2El.textContent = cfg.title2;
-      if (subtitleEl && cfg.subtitle) subtitleEl.textContent = cfg.subtitle;
-
-      if (cfg.tabs) {
-        Object.entries(cfg.tabs).forEach(([tabKey, label]) => {
-          const btn = document.querySelector(`.tab-btn[data-tab="${tabKey}"]`);
-          if (btn && label) btn.textContent = label;
-        });
-      }
-    }
-
-    function openCustomizeModal() {
-      const cfg = siteConfig || DEFAULT_SITE_CONFIG;
-      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
-      setVal('cust-badge', cfg.badge);
-      setVal('cust-title1', cfg.title1);
-      setVal('cust-title2', cfg.title2);
-      setVal('cust-subtitle', cfg.subtitle);
-      if (cfg.tabs) {
-        setVal('cust-tab-notices', cfg.tabs.notices);
-        setVal('cust-tab-leaders', cfg.tabs.leaders);
-        setVal('cust-tab-calendar', cfg.tabs.calendar);
-        setVal('cust-tab-coffee', cfg.tabs.coffee);
-        setVal('cust-tab-hrnews', cfg.tabs.hrnews);
-        setVal('cust-tab-poll', cfg.tabs.poll);
-        setVal('cust-tab-suggest', cfg.tabs.suggest);
-      }
-      const modal = document.getElementById('customize-modal');
-      if (!modal) return;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeCustomizeModal() {
-      const modal = document.getElementById('customize-modal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    function closeCustomizeModalOnBackdrop(event) {
-      if (event.target.id === 'customize-modal') closeCustomizeModal();
-    }
-
-    async function handleCustomizeSubmit(event) {
-      event.preventDefault();
-      const getVal = (id, fallback) => document.getElementById(id)?.value.trim() || fallback;
-      const nextCfg = {
-        badge: getVal('cust-badge', DEFAULT_SITE_CONFIG.badge),
-        title1: getVal('cust-title1', DEFAULT_SITE_CONFIG.title1),
-        title2: getVal('cust-title2', DEFAULT_SITE_CONFIG.title2),
-        subtitle: getVal('cust-subtitle', DEFAULT_SITE_CONFIG.subtitle),
-        tabs: {
-          notices: getVal('cust-tab-notices', DEFAULT_SITE_CONFIG.tabs.notices),
-          leaders: getVal('cust-tab-leaders', DEFAULT_SITE_CONFIG.tabs.leaders),
-          calendar: getVal('cust-tab-calendar', DEFAULT_SITE_CONFIG.tabs.calendar),
-          coffee: getVal('cust-tab-coffee', DEFAULT_SITE_CONFIG.tabs.coffee),
-          hrnews: getVal('cust-tab-hrnews', DEFAULT_SITE_CONFIG.tabs.hrnews),
-          poll: getVal('cust-tab-poll', DEFAULT_SITE_CONFIG.tabs.poll),
-          suggest: getVal('cust-tab-suggest', DEFAULT_SITE_CONFIG.tabs.suggest)
-        }
-      };
-      siteConfig = nextCfg;
-      applySiteConfig();
-      if (useFirebase && db && currentUser) {
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'main'), nextCfg);
-        } catch (err) {
-          console.error('Save site config error:', err);
-        }
-      }
-      closeCustomizeModal();
-      showToast('사이트 설정이 저장되었습니다!');
-    }
-
-    async function resetSiteConfig() {
-      siteConfig = JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG));
-      applySiteConfig();
-      if (useFirebase && db && currentUser) {
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'main'), siteConfig);
-        } catch (err) {
-          console.error('Reset site config error:', err);
-        }
-      }
-      closeCustomizeModal();
-      showToast('기본값으로 복원되었습니다.');
-    }
-
-    // ---------------------------------------------------------
-    // 1-4. 동탄역 SRT · GTX-A 시간표 렌더링
-    // ---------------------------------------------------------
-    function switchSrtRoute(routeKey) {
-      activeSrtRoute = SRT_SCHEDULES[routeKey] ? routeKey : 'suseo_up';
-      document.querySelectorAll('.srt-route-btn').forEach(btn => {
-        const isTarget = btn.getAttribute('data-srt-route') === activeSrtRoute;
-        if (isTarget) {
-          btn.className = 'srt-route-btn whitespace-nowrap rounded-xl py-2 px-2 text-xs font-bold bg-rose-600 text-white shadow-sm transition-all';
-        } else {
-          btn.className = 'srt-route-btn whitespace-nowrap rounded-xl py-2 px-2 text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all';
-        }
-      });
+    function switchSrtRoute() {
       renderSrtRoute();
     }
 
     function renderSrtRoute() {
-      const route = SRT_SCHEDULES[activeSrtRoute] || SRT_SCHEDULES.suseo_up;
       const timeEl = document.getElementById('srt-current-time');
-      const nextCardEl = document.getElementById('srt-next-card');
-      const badgeEl = document.getElementById('srt-route-badge');
-      const listEl = document.getElementById('srt-timetable-list');
-
       const now = new Date();
-      const nowMin = now.getHours() * 60 + now.getMinutes();
       const nowLabel = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
-      if (timeEl) timeEl.textContent = `현재 ${nowLabel} 기준 · ${route.badge}`;
-      if (badgeEl) badgeEl.textContent = `${route.label}`;
-
-      const toMin = (hhmm) => {
-        const [h, m] = hhmm.split(':').map(Number);
-        return h * 60 + m;
-      };
-
-      const upcoming = route.trains.filter(t => toMin(t.dep) >= nowMin);
-      const nextTrain = upcoming[0] || null;
-      const afterTrain = upcoming[1] || null;
-
-      if (nextCardEl) {
-        if (nextTrain) {
-          const remain = toMin(nextTrain.dep) - nowMin;
-          const remainText = remain === 0 ? '지금 출발' : `${remain}분 후 출발`;
-          nextCardEl.innerHTML = `
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white">
-                다음 열차 · ${escapeHtml(remainText)}
-              </span>
-              <span class="text-xs font-bold text-rose-700">${escapeHtml(nextTrain.no)}</span>
-            </div>
-            <div class="flex items-end justify-between gap-2">
-              <div>
-                <p class="text-2xl font-extrabold text-navy-900 tracking-tight leading-none">
-                  ${escapeHtml(nextTrain.dep)} <span class="text-sm font-bold text-slate-400">→ ${escapeHtml(nextTrain.arr)}</span>
-                </p>
-                <p class="mt-1.5 text-[11px] font-medium text-slate-500">
-                  ${afterTrain ? `그 다음 열차: <strong class="text-navy-900">${escapeHtml(afterTrain.dep)}</strong> (${escapeHtml(afterTrain.no)})` : '오늘 마지막 예정 열차입니다'}
-                </p>
-              </div>
-              ${nextTrain.note ? `<span class="shrink-0 rounded-xl bg-rose-100 text-rose-700 px-2.5 py-1 text-[11px] font-extrabold">${escapeHtml(nextTrain.note)}</span>` : ''}
-            </div>
-          `;
-        } else {
-          nextCardEl.innerHTML = `
-            <div class="text-center py-1">
-              <span class="inline-block rounded-full bg-slate-200 text-slate-700 px-2.5 py-0.5 text-[10px] font-extrabold mb-1">금일 운행 종료</span>
-              <p class="text-xs sm:text-sm font-bold text-navy-900">오늘 예정된 열차가 모두 출발했습니다.</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">내일 첫차: ${escapeHtml(route.trains[0].dep)} (${escapeHtml(route.trains[0].no)})</p>
-            </div>
-          `;
-        }
-      }
-
-      if (listEl) {
-        listEl.innerHTML = route.trains.map(t => {
-          const tMin = toMin(t.dep);
-          const isPast = tMin < nowMin;
-          const isNext = nextTrain && t.dep === nextTrain.dep && t.no === nextTrain.no;
-          return `
-            <div class="rounded-2xl border p-2.5 transition-all ${
-              isNext
-                ? 'border-rose-400 bg-rose-50 ring-2 ring-rose-500/15'
-                : isPast
-                  ? 'border-slate-100 bg-slate-50/70 opacity-55'
-                  : 'border-slate-200/80 bg-white'
-            }">
-              <div class="flex items-center justify-between gap-1 mb-0.5">
-                <span class="text-[10px] font-bold ${isNext ? 'text-rose-600' : 'text-slate-400'}">${escapeHtml(t.no)}</span>
-                ${t.note ? `<span class="rounded-md bg-slate-100 px-1.5 py-0.2 text-[9px] font-bold text-slate-600">${escapeHtml(t.note)}</span>` : ''}
-              </div>
-              <div class="text-sm font-extrabold ${isNext ? 'text-rose-700' : 'text-navy-900'}">${escapeHtml(t.dep)}</div>
-              <div class="text-[10px] font-medium text-slate-400">도착 ${escapeHtml(t.arr)}</div>
-            </div>
-          `;
-        }).join('');
-      }
+      if (timeEl) timeEl.textContent = `● ${nowLabel} 기준 · 네이버 실시간 시간표 연결`;
     }
 
     // ---------------------------------------------------------
@@ -3204,10 +2636,10 @@
       if (quickSrtBtn) {
         if (tabName === 'srt') {
           quickSrtBtn.className = 'flex flex-col items-center justify-center gap-1 rounded-2xl bg-rose-600 border border-rose-600 py-3 px-2 text-center shadow-md shadow-rose-600/20 transition-all active:scale-[0.98] text-white';
-          quickSrtBtn.innerHTML = '<span class="text-lg leading-none">🚄</span><span class="text-xs font-extrabold text-white">동탄역 SRT</span><span class="text-[10px] font-semibold text-rose-100">보는 중</span>';
+          quickSrtBtn.innerHTML = '<span class="text-lg leading-none">🚄</span><span class="text-xs font-extrabold text-white">동탄역 KTX</span><span class="text-[10px] font-semibold text-rose-100">보는 중</span>';
         } else {
           quickSrtBtn.className = 'flex flex-col items-center justify-center gap-1 rounded-2xl bg-rose-50 hover:bg-rose-100/90 border border-rose-200/80 py-3 px-2 text-center shadow-sm transition-all active:scale-[0.98]';
-          quickSrtBtn.innerHTML = '<span class="text-lg leading-none">🚄</span><span class="text-xs font-extrabold text-rose-900">동탄역 SRT</span><span class="text-[10px] font-semibold text-rose-600">시간표 보기</span>';
+          quickSrtBtn.innerHTML = '<span class="text-lg leading-none">🚄</span><span class="text-xs font-extrabold text-rose-900">동탄역 KTX</span><span class="text-[10px] font-semibold text-rose-600">실시간 시간표</span>';
         }
       }
 
